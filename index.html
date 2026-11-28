@@ -6,42 +6,42 @@
 <meta name="theme-color" content="#0b2e1c">
 <title>Natuura – Tradition, Made Delicious</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Squada+One&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/banners/hero-1-hd.jpg" imagesrcset="assets/banners/hero-1-hd.jpg 1920w, assets/banners/hero-1-4k.jpg 3840w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/banners/hero-main-hd.jpg" imagesrcset="assets/banners/hero-main-hd.jpg 1920w, assets/banners/hero-main-4k.jpg 3840w" imagesizes="100vw">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home" id="top">
 <div id="site-nav"></div>
 
-<!-- HERO: full-screen 4K banners -->
+<!-- HERO: three full-screen banners (assets/banner.jpg, Banner2.png, Banner3.png) -->
 <section class="hero" id="hero" data-spy="home" aria-roledescription="carousel" aria-label="Natuura highlights">
   <div class="track" id="track">
-    <article class="slide on">
-      <img class="bg" src="assets/banners/hero-1-hd.jpg" srcset="assets/banners/hero-1-hd.jpg 1920w, assets/banners/hero-1-4k.jpg 3840w" sizes="100vw" alt="Soft white idiyappam on a wooden plate">
+    <article class="slide on" aria-label="1 of 3">
+      <img class="bg" src="assets/banners/hero-main-hd.jpg" srcset="assets/banners/hero-main-hd.jpg 1920w, assets/banners/hero-main-4k.jpg 3840w" sizes="100vw" alt="Natuura idiyappam on a banana leaf with coconut milk, kurma and a Natuura pack">
       <div class="copy">
         <span class="eyebrow">Instant Idiyappam</span>
         <h1>Soft idiyappam,<br><em>ready in minutes.</em></h1>
         <p>Fluffy strands of white rice, red rice and ragi &mdash; no grinding, no soaking, no fuss.</p>
         <div class="btns">
           <a class="btn" href="products.html?id=idiyappam-white">Discover Instant Idiyappam <b>&rarr;</b></a>
-          <a class="btn ghost" href="#products">View all products</a>
+          <a class="btn ghost" href="recipes.html">Explore recipes</a>
         </div>
       </div>
     </article>
-    <article class="slide">
-      <img class="bg" src="assets/banners/hero-2-hd.jpg" srcset="assets/banners/hero-2-hd.jpg 1920w, assets/banners/hero-2-4k.jpg 3840w" sizes="100vw" alt="Lemon idiyappam with curry leaves and cashews" loading="lazy">
+    <article class="slide" aria-label="2 of 3">
+      <img class="bg" src="assets/banners/hero-2-hd.jpg" srcset="assets/banners/hero-2-hd.jpg 1920w, assets/banners/hero-2-4k.jpg 3840w" sizes="100vw" alt="Steaming idiyappam on a banana leaf with coconut milk and curry">
       <div class="copy">
-        <span class="eyebrow">Recipes</span>
-        <h1>One pack,<br><em>endless plates.</em></h1>
-        <p>From tangy lemon idiyappam to a rich tomato masala &mdash; discover recipes made with Natuura.</p>
+        <span class="eyebrow">Fresh every morning</span>
+        <h1>Steamed soft,<br><em>served warm.</em></h1>
+        <p>The comfort of a home-cooked breakfast, made easy with Natuura.</p>
         <div class="btns">
           <a class="btn" href="recipes.html">Explore recipes <b>&rarr;</b></a>
-          <a class="btn ghost" href="recipes.html?id=lemon-idiyappam">Lemon idiyappam</a>
+          <a class="btn ghost" href="#natuura-story">Our story</a>
         </div>
       </div>
     </article>
-    <article class="slide">
-      <img class="bg" src="assets/banners/hero-3-hd.jpg" srcset="assets/banners/hero-3-hd.jpg 1920w, assets/banners/hero-3-4k.jpg 3840w" sizes="100vw" alt="Sweet coconut idiyappam with cashews" loading="lazy">
+    <article class="slide" aria-label="3 of 3">
+      <img class="bg" src="assets/banners/hero-3-hd.jpg" srcset="assets/banners/hero-3-hd.jpg 1920w, assets/banners/hero-3-4k.jpg 3840w" sizes="100vw" alt="Idiyappam with coconut milk, curry and fresh coconuts">
       <div class="copy">
         <span class="eyebrow">Idiyappa Flour</span>
         <h1>Pure flour,<br><em>perfect every time.</em></h1>
@@ -55,7 +55,6 @@
   </div>
   <div class="hctl"><button class="rb" id="prev" aria-label="Previous slide">&larr;</button><span id="cnt">01 / 03</span><button class="rb" id="next" aria-label="Next slide">&rarr;</button></div>
   <div class="dots" id="dots"><button aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
-  <a class="scroll-cue" href="#products" aria-label="Scroll to products"><span></span></a>
 </section>
 
 <!-- PRODUCTS: poster with the three packs -->

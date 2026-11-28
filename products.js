@@ -52,7 +52,7 @@ function list(){
 function detail(p){
   const f=FAM[p.cat],x=f.x,ic=n=>`<svg><use href="#i-${n}"/></svg>`;
   document.title=`${p.fam} ${p.v} – Natuura`;
-  const recs=typeof RECIPES!=='undefined'?RECIPES.filter(r=>r.product===p.cat).slice(0,3):[];
+  const recs=typeof RECIPES!=='undefined'?RECIPES.filter(r=>r.product===p.cat).sort((a,b)=>!a.imgs.length-!b.imgs.length).slice(0,3):[];
   $.innerHTML=`<section class="pd">
   <div class="pd-media">
     <div class="pd-stage"><img id="big" src="${p.img}" alt="${p.fam} ${p.v} pack"><div class="podium"></div></div>

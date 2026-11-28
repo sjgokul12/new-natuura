@@ -1,42 +1,76 @@
-/* Recipes – edit copy here. Photos come from assets/Recipes (web copies in assets/recipes-web).
-   product: which Natuura range the recipe uses (idiyappam | flour). */
+/* Recipes – edit copy here.
+   imgs: photo names in assets/recipes-web (each has NAME.jpg, NAME-4k.jpg and a round NAME-c.jpg).
+   Leave imgs empty to show the "photo coming soon" plate until a photo is added.
+   group: special | gravy      veg: true | false */
+const RECIPE_GROUPS={special:['Idiyappam Specials','Classic and festive ways to enjoy idiyappam on its own.'],gravy:['With Gravies','Soft idiyappam paired with rich, slow-cooked gravies.']};
 const RECIPES=[
- {id:'classic-idiyappam',title:'Classic Idiyappam with Coconut Milk',product:'idiyappam',time:'10 mins',serves:'2',level:'Easy',
-  imgs:['r1'],
+ {id:'coconut-milk-idiyappam',title:'Idiyappam with Coconut Milk',group:'special',veg:true,time:'10 mins',serves:'2',level:'Easy',imgs:['coconut-milk','coconut-milk-1'],
   intro:'The way grandmother served it: soft, snowy idiyappam with a pour of sweet, cardamom-scented coconut milk.',
   ing:['1 cup Natuura Instant Idiyappam','Hot water, as given on the pack','1 cup thick coconut milk','2 tbsp sugar or grated jaggery','A pinch of cardamom powder'],
   steps:['Prepare the idiyappam as directed on the pack and keep it warm.','Warm the coconut milk on a low flame with the sugar and cardamom. Stir until the sugar dissolves &mdash; do not let it boil.','Arrange the idiyappam on a plate, pour the coconut milk over it and serve straight away.']},
- {id:'kozhukattai-modhakam',title:'Kozhukattai & Modhakam',product:'flour',time:'40 mins',serves:'4',level:'Medium',
-  imgs:['r10'],
-  intro:'Steamed rice dumplings with a sweet coconut-jaggery filling, served with coconut milk for festive mornings.',
-  ing:['1 cup Natuura Idiyappa Flour','1&frac14; cups hot water','A pinch of salt','1 tsp oil or ghee','1 cup grated coconut','&frac34; cup grated jaggery','&frac14; tsp cardamom powder'],
-  steps:['Melt the jaggery with a splash of water, strain, then cook with the coconut until thick and glossy. Add cardamom and let it cool.','Add salt and oil to the flour, pour in the hot water and mix into a soft, smooth dough. Cover and rest for 5 minutes.','Pinch off small balls, press each into a thin cup, add a spoon of filling and pleat into modhakam or fold into kozhukattai.','Steam for 10&ndash;12 minutes until the outer layer turns glossy. Serve warm.']},
- {id:'lemon-idiyappam',title:'Lemon Idiyappam',product:'idiyappam',time:'15 mins',serves:'2',level:'Easy',
-  imgs:['r11','r12'],
+ {id:'lemon-idiyappam',title:'Lemon Idiyappam',group:'special',veg:true,time:'15 mins',serves:'2',level:'Easy',imgs:['lemon-1','lemon-2'],
   intro:'A bright, tangy tempering of mustard, curry leaves and cashews tossed through soft idiyappam strands.',
   ing:['2 cups prepared Natuura Instant Idiyappam','2 tbsp oil','1 tsp mustard seeds','1 tsp urad dal','1 tsp chana dal','8&ndash;10 cashews','2 dried red chillies','1 green chilli, slit','A sprig of curry leaves','&frac14; tsp turmeric','Juice of 1 lemon','Salt to taste','Coriander leaves to garnish'],
   steps:['Prepare the idiyappam as directed on the pack, let it cool and loosen the strands.','Heat oil, splutter the mustard seeds, then fry the dals and cashews until golden.','Add the red chillies, green chilli, curry leaves and turmeric.','Add the idiyappam and salt, toss gently, then switch off the flame and squeeze in the lemon juice.','Garnish with coriander and serve warm.']},
- {id:'vegetable-idiyappam',title:'Vegetable Idiyappam',product:'idiyappam',time:'20 mins',serves:'2',level:'Easy',
-  imgs:['r13','r14'],
-  intro:'A quick, colourful stir-fry of beans, carrot and greens with soft idiyappam &mdash; a full meal in one bowl.',
-  ing:['2 cups prepared Natuura Instant Idiyappam','2 tbsp oil','1 onion, thinly sliced','&frac12; cup beans, finely chopped','1 carrot, finely chopped','1 green chilli, chopped','1 tsp ginger-garlic paste','&frac12; tsp pepper powder','Salt to taste','Coriander or mint leaves'],
-  steps:['Prepare the idiyappam as directed on the pack and loosen the strands.','Heat oil and saut&eacute; the onion until soft, then add the ginger-garlic paste and green chilli.','Add the beans and carrot with a pinch of salt and cook until just tender.','Toss in the idiyappam with pepper and salt and mix gently over a high flame.','Finish with fresh coriander or mint and serve hot.']},
- {id:'tomato-idiyappam',title:'Tomato Masala Idiyappam',product:'idiyappam',time:'25 mins',serves:'3',level:'Medium',
-  imgs:['r15','r16'],
-  intro:'Whole spices, ripe tomatoes and green peas give plain idiyappam a rich, biryani-style makeover.',
-  ing:['2 cups prepared Natuura Instant Idiyappam','2 tbsp oil or ghee','1 star anise, 1 bay leaf, 2 cloves','1 onion, sliced','2 tomatoes, chopped','&frac14; cup green peas','1 tsp ginger-garlic paste','1 tsp chilli powder','&frac12; tsp garam masala','Salt to taste','Mint and coriander leaves'],
+ {id:'tomato-idiyappam',title:'Tomato Idiyappam',group:'special',veg:true,time:'20 mins',serves:'2',level:'Easy',imgs:['tomato'],
+  intro:'Juicy tomatoes, onion and a little spice turn plain idiyappam into a tangy, comforting meal.',
+  ing:['2 cups prepared Natuura Instant Idiyappam','2 tbsp oil','&frac12; tsp mustard seeds','1 onion, finely chopped','3 ripe tomatoes, chopped','1 green chilli, slit','A sprig of curry leaves','&frac14; tsp turmeric','1 tsp chilli powder','Salt to taste','Coriander leaves'],
+  steps:['Prepare the idiyappam as directed on the pack and loosen the strands.','Heat oil, splutter the mustard seeds, then add curry leaves, green chilli and onion. Saut&eacute; until soft.','Add the tomatoes, turmeric, chilli powder and salt. Cook until the tomatoes break down into a thick masala.','Add the idiyappam and toss gently until every strand is coated.','Finish with coriander and serve hot.']},
+ {id:'fried-idiyappam',title:'Fried Idiyappam',group:'special',veg:true,time:'20 mins',serves:'2',level:'Easy',imgs:['fried','fried-1'],
+  intro:'Idiyappam stir-fried on high heat with onion, beans, carrot and pepper &mdash; a quick street-style favourite.',
+  ing:['2 cups prepared Natuura Instant Idiyappam','3 tbsp oil','1 onion, thinly sliced','&frac12; cup beans, finely chopped','1 carrot, finely chopped','1 green chilli, chopped','1 tsp ginger-garlic paste','&frac12; tsp pepper powder','Salt to taste','Coriander or mint leaves'],
+  steps:['Prepare the idiyappam as directed on the pack, cool it and loosen the strands.','Heat oil in a wide pan and saut&eacute; the onion until golden, then add the ginger-garlic paste and green chilli.','Add the beans and carrot with a pinch of salt and cook until just tender.','Turn the heat up, add the idiyappam with pepper and salt and toss until lightly crisp at the edges.','Finish with coriander or mint and serve hot.']},
+ {id:'idiyappam-biryani',title:'Idiyappam Biryani',group:'special',veg:true,time:'25 mins',serves:'3',level:'Medium',imgs:['biryani-1','biryani-2'],
+  intro:'Whole spices, ripe tomatoes and green peas give idiyappam a rich, biryani-style makeover.',
+  ing:['2 cups prepared Natuura Instant Idiyappam','2 tbsp oil or ghee','1 star anise, 1 bay leaf, 2 cloves, 1 small cinnamon stick','1 onion, sliced','2 tomatoes, chopped','&frac14; cup green peas','1 tsp ginger-garlic paste','1 tsp chilli powder','&frac12; tsp garam masala','Salt to taste','Mint and coriander leaves'],
   steps:['Prepare the idiyappam as directed on the pack and loosen the strands.','Heat oil and fry the whole spices, then add the onion and cook until golden.','Add the ginger-garlic paste, tomatoes, peas and spice powders. Cook until the tomatoes turn soft and jammy.','Add the idiyappam and salt and toss until every strand is coated.','Garnish with mint and coriander and serve with raita.']},
- {id:'sweet-coconut-idiyappam',title:'Sweet Coconut Idiyappam',product:'idiyappam',time:'15 mins',serves:'2',level:'Easy',
-  imgs:['r17','r18'],
+ {id:'idiyappam-pulao',title:'Idiyappam Pulao',group:'special',veg:true,time:'20 mins',serves:'3',level:'Easy',imgs:['pulao'],
+  intro:'A mild, fragrant pulao of whole spices, mixed vegetables and ghee &mdash; perfect for lunch boxes.',
+  ing:['2 cups prepared Natuura Instant Idiyappam','2 tbsp ghee','1 bay leaf, 2 cloves, 2 cardamom, 1 small cinnamon stick','1 onion, sliced','1 cup mixed vegetables (beans, carrot, peas)','1 green chilli, slit','1 tsp ginger-garlic paste','Salt to taste','Mint leaves and fried cashews'],
+  steps:['Prepare the idiyappam as directed on the pack and loosen the strands.','Heat ghee and fry the whole spices until fragrant, then add the onion and green chilli.','Add the ginger-garlic paste and vegetables with salt; cover and cook until tender.','Fold in the idiyappam gently and warm through.','Top with mint and fried cashews and serve with raita.']},
+ {id:'coconut-idiyappam',title:'Coconut Idiyappam',group:'special',veg:true,time:'15 mins',serves:'2',level:'Easy',imgs:['coconut-1','coconut-2'],
   intro:'Crumbled idiyappam tossed with fresh coconut, ghee-roasted cashews and a hint of cardamom &mdash; a simple sweet treat.',
   ing:['2 cups prepared Natuura Instant Idiyappam','&frac12; cup freshly grated coconut','3 tbsp sugar','1 tbsp ghee','8&ndash;10 cashews','A pinch of cardamom powder'],
-  steps:['Prepare the idiyappam as directed on the pack, cool it and crumble it lightly.','Roast the cashews in ghee until golden.','Add the idiyappam, coconut, sugar and cardamom and toss gently on a low flame for a minute.','Serve warm, topped with the roasted cashews.']}
+  steps:['Prepare the idiyappam as directed on the pack, cool it and crumble it lightly.','Roast the cashews in ghee until golden.','Add the idiyappam, coconut, sugar and cardamom and toss gently on a low flame for a minute.','Serve warm, topped with the roasted cashews.']},
+
+ {id:'idiyappam-paya',title:'Idiyappam with Paya',group:'gravy',veg:false,time:'2 hrs',serves:'4',level:'Medium',imgs:['paya'],
+  intro:'A Tamil Nadu breakfast classic: silky, peppery goat trotter soup ladled over soft idiyappam.',
+  ing:['Natuura Instant Idiyappam, prepared, to serve','4 goat trotters (paya), cleaned and cut','2 tbsp oil','2 onions, sliced','2 tomatoes, chopped','1 tbsp ginger-garlic paste','&frac12; tsp turmeric','2 tsp coriander powder','1 tsp chilli powder','1 tsp pepper powder','&frac12; cup coconut paste','Salt, curry leaves and coriander'],
+  steps:['Pressure-cook the paya with turmeric, salt and 5 cups of water for 8&ndash;10 whistles until very tender.','Heat oil, add curry leaves and onion, and cook until golden. Add ginger-garlic paste and tomatoes.','Add the spice powders, then the cooked paya with its stock. Simmer for 15 minutes.','Stir in the coconut paste and simmer for 5 more minutes. Finish with pepper and coriander.','Prepare the idiyappam as directed on the pack and serve with hot paya.']},
+ {id:'paneer-gravy-idiyappam',title:'Paneer Gravy with Idiyappam',group:'gravy',veg:true,time:'30 mins',serves:'3',level:'Easy',imgs:['paneer'],
+  intro:'Soft paneer cubes in a creamy tomato-cashew gravy &mdash; a rich partner for light idiyappam.',
+  ing:['Natuura Instant Idiyappam, prepared, to serve','200 g paneer, cubed','2 tbsp oil or butter','1 onion, chopped','3 tomatoes, pur&eacute;ed','10 cashews, soaked and ground','1 tsp ginger-garlic paste','1 tsp chilli powder','&frac12; tsp garam masala','1 tsp kasuri methi','Salt to taste','2 tbsp cream (optional)'],
+  steps:['Heat oil and saut&eacute; the onion until golden, then add the ginger-garlic paste.','Add the tomato pur&eacute;e, chilli powder and salt. Cook until the oil separates.','Stir in the cashew paste with a little water and simmer for 5 minutes.','Add the paneer, garam masala and kasuri methi; simmer for 3 minutes and finish with cream.','Prepare the idiyappam as directed on the pack and serve with the hot gravy.']},
+ {id:'mushroom-gravy-idiyappam',title:'Mushroom Gravy with Idiyappam',group:'gravy',veg:true,time:'30 mins',serves:'3',level:'Easy',imgs:['mushroom'],
+  intro:'Earthy mushrooms simmered in a Chettinad-style coconut masala, made for mopping up with idiyappam.',
+  ing:['Natuura Instant Idiyappam, prepared, to serve','200 g button mushrooms, sliced','2 tbsp oil','1 onion, chopped','2 tomatoes, chopped','1 tsp ginger-garlic paste','&frac14; cup grated coconut, 1 tsp fennel, 1 tsp pepper, 2 dried red chillies (roasted and ground)','&frac14; tsp turmeric','Salt, curry leaves and coriander'],
+  steps:['Heat oil, add curry leaves and onion and saut&eacute; until golden. Add the ginger-garlic paste.','Add the tomatoes, turmeric and salt and cook until soft.','Add the ground coconut masala with a cup of water and bring to a simmer.','Add the mushrooms and cook for 8&ndash;10 minutes until the gravy thickens.','Prepare the idiyappam as directed on the pack and serve with the gravy.']},
+ {id:'egg-gravy-idiyappam',title:'Egg Gravy with Idiyappam',group:'gravy',veg:false,time:'25 mins',serves:'3',level:'Easy',imgs:['egg'],
+  intro:'Boiled eggs in a spicy onion-tomato masala &mdash; a quick, protein-packed idiyappam combo.',
+  ing:['Natuura Instant Idiyappam, prepared, to serve','4 eggs, boiled and peeled','2 tbsp oil','1 tsp fennel seeds','2 onions, chopped','2 tomatoes, chopped','1 tsp ginger-garlic paste','&frac14; tsp turmeric','1&frac12; tsp chilli powder','1 tsp coriander powder','&frac14; cup coconut milk','Salt, curry leaves and coriander'],
+  steps:['Make shallow slits in the boiled eggs so they soak up the gravy.','Heat oil, add fennel and curry leaves, then the onion. Cook until golden and add the ginger-garlic paste.','Add the tomatoes and spice powders with salt; cook until the oil separates.','Add a cup of water and the coconut milk, then the eggs. Simmer for 5&ndash;7 minutes.','Prepare the idiyappam as directed on the pack and serve with the egg gravy.']},
+ {id:'chicken-gravy-idiyappam',title:'Chicken Gravy with Idiyappam',group:'gravy',veg:false,time:'45 mins',serves:'4',level:'Medium',imgs:['chicken'],
+  intro:'A homestyle South Indian chicken curry with coconut and whole spices &mdash; Sunday breakfast at its best.',
+  ing:['Natuura Instant Idiyappam, prepared, to serve','500 g chicken, curry cut','3 tbsp oil','2 cloves, 1 cinnamon stick, 1 tsp fennel','2 onions, sliced','2 tomatoes, chopped','1 tbsp ginger-garlic paste','&frac12; tsp turmeric','1&frac12; tsp chilli powder','2 tsp coriander powder','&frac12; cup coconut paste','Salt, curry leaves and coriander'],
+  steps:['Heat oil, fry the whole spices and curry leaves, then add the onion and cook until golden.','Add the ginger-garlic paste and tomatoes and cook until soft.','Add the spice powders and salt, then the chicken. Saut&eacute; for 5 minutes.','Add the coconut paste and a cup of water; cover and simmer for 20&ndash;25 minutes until the chicken is cooked.','Prepare the idiyappam as directed on the pack and serve with the hot gravy.']},
+ {id:'mutton-gravy-idiyappam',title:'Mutton Gravy with Idiyappam',group:'gravy',veg:false,time:'1 hr',serves:'4',level:'Medium',imgs:['mutton'],
+  intro:'Tender mutton slow-cooked in a peppery Chettinad masala &mdash; rich, bold and made for soft idiyappam.',
+  ing:['Natuura Instant Idiyappam, prepared, to serve','500 g mutton, cut into pieces','3 tbsp oil','1 tsp fennel, 2 cloves, 1 cinnamon stick','2 onions, chopped','2 tomatoes, chopped','1 tbsp ginger-garlic paste','&frac12; tsp turmeric','2 tsp chilli powder','2 tsp coriander powder','1 tsp pepper powder','&frac12; cup coconut paste','Salt, curry leaves and coriander'],
+  steps:['Pressure-cook the mutton with turmeric, salt and 2 cups of water for 6&ndash;7 whistles.','Heat oil, fry the whole spices and curry leaves, then add the onion and cook until deep golden.','Add the ginger-garlic paste, tomatoes and spice powders; cook until the oil separates.','Add the cooked mutton with its stock and the coconut paste. Simmer for 10&ndash;15 minutes until thick, then add pepper.','Prepare the idiyappam as directed on the pack and serve with the mutton gravy.']}
 ];
-const RECIPE_PRODUCT={idiyappam:'Instant Idiyappam',flour:'Idiyappa Flour'};
-/* photo card: image fills the card, title + meta sit on a dark fade; second photo shows on hover */
-const recipeCard=r=>`<a class="rcard" href="recipes.html?id=${r.id}">
-  <img src="assets/recipes-web/${r.imgs[0]}.jpg" alt="${r.title}" loading="lazy">${r.imgs[1]?`<img class="alt" src="assets/recipes-web/${r.imgs[1]}.jpg" alt="" loading="lazy">`:''}
-  <span class="rc-tag">${RECIPE_PRODUCT[r.product]}</span>
-  <div class="rc-body"><h3>${r.title}</h3><p class="rc-intro">${r.intro}</p>
-    <div class="rc-meta"><span><svg><use href="#i-clock"/></svg>${r.time}</span><span><svg><use href="#i-users"/></svg>Serves ${r.serves}</span></div></div>
-  <span class="rc-go" aria-hidden="true">&rarr;</span></a>`;
+RECIPES.forEach(r=>r.product='idiyappam');
+
+const RECIPE_IMG='assets/recipes-web/';
+/* round plate image, or a designed placeholder when there is no photo yet */
+const recipePlate=r=>r.imgs.length
+  ?`<img src="${RECIPE_IMG}${r.imgs[0]}-c.jpg" alt="${r.title}" loading="lazy">${r.imgs[1]?`<img class="alt" src="${RECIPE_IMG}${r.imgs[1]}-c.jpg" alt="" loading="lazy">`:''}`
+  :`<span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span>`;
+const vegMark=r=>`<span class="vg ${r.veg?'veg':'nv'}" title="${r.veg?'Vegetarian':'Non-vegetarian'}" aria-label="${r.veg?'Vegetarian':'Non-vegetarian'}"></span>`;
+const recipeCard=r=>`<a class="rcard${r.imgs.length?'':' soon'}" href="recipes.html?id=${r.id}" data-group="${r.group}" data-veg="${r.veg?'veg':'nv'}">
+  <div class="rc-plate">${recipePlate(r)}</div>
+  <div class="rc-info">
+    <div class="rc-top">${vegMark(r)}<span>${RECIPE_GROUPS[r.group][0]}</span></div>
+    <h3>${r.title}</h3>
+    <div class="rc-meta"><span><svg><use href="#i-clock"/></svg>${r.time}</span><span><svg><use href="#i-users"/></svg>Serves ${r.serves}</span></div>
+    <span class="rc-link">View recipe <b>&rarr;</b></span>
+  </div></a>`;
