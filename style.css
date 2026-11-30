@@ -467,3 +467,105 @@ em{font-style:italic;font-weight:500}
 .hero .slide::after{background:linear-gradient(90deg,rgba(6,18,11,.88) 0%,rgba(6,18,11,.7) 32%,rgba(6,18,11,.25) 56%,rgba(6,18,11,0) 72%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 35%)}
 .hero .slide .copy{max-width:min(560px,86vw)}
 @media (max-width:960px){.hero .slide::after{background:linear-gradient(0deg,rgba(6,18,11,.94) 0%,rgba(6,18,11,.65) 48%,rgba(6,18,11,.1) 78%)}}
+
+/* ===================================================================
+   MOBILE & TABLET – premium phone layout (≤960px)
+   =================================================================== */
+.po-dots{display:none}
+@media (max-width:960px){
+  /* hero: food photo on top, copy on a deep-green base */
+  .hero{min-height:620px;background:var(--forest)}
+  .hero .slide{background:var(--forest)}
+  .hero .slide .bg{inset:0 0 auto 0;height:64%}
+  .hero .slide:nth-child(1) .bg{object-position:74% 62%}
+  .hero .slide:nth-child(2) .bg{object-position:64% 60%}
+  .hero .slide:nth-child(3) .bg{object-position:70% 62%}
+  .hero .slide::after{background:linear-gradient(180deg,rgba(6,18,11,.6) 0%,rgba(6,18,11,0) 16%,rgba(6,18,11,0) 38%,rgba(11,46,28,.85) 56%,var(--forest) 66%)}
+  .hero .slide .copy{left:6vw;right:6vw;bottom:96px;max-width:none}
+  .hero .slide h1{font-size:clamp(34px,9.6vw,56px)}
+  .hero .slide p{font-size:15px;margin:12px 0 22px}
+
+  /* product poster → swipe carousel, one range per screen */
+  .poster{padding:calc(var(--navh) + 5vh) 0 7vh}
+  .po-top{padding:0 6vw}
+  .po-logo{width:110px}
+  .po-feat{gap:10px}
+  .po-feat li{padding:7px 14px 7px 7px;border:1px solid rgba(255,178,87,.35);border-radius:99px;font-size:11px;letter-spacing:.12em;background:rgba(255,255,255,.04)}
+  .po-feat svg{width:28px;height:28px;padding:5px}
+  .po-stage{display:flex;max-width:none;gap:14px;margin:34px 0 0;padding:16px 11vw 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .po-stage::-webkit-scrollbar{display:none}
+  .po-stage::before{display:none}
+  .po-col{flex:0 0 78vw;max-width:380px;scroll-snap-align:center;padding:26px 0 0;border-radius:28px;overflow:hidden;background:radial-gradient(80% 60% at 50% 100%,rgba(255,200,130,.75),rgba(240,128,42,.3) 45%,transparent 75%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(230,199,122,.28)}
+  .po-col h3{font-size:26px;margin-bottom:22px}
+  .po-packs,.c2 .po-packs{--h:clamp(190px,52vw,250px);width:90%}
+  .c1 .podium,.c2 .podium,.c3 .podium{--ph:46px;width:86%}
+  .podium::after{display:none}
+  .po-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .po-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.3);transition:width .35s var(--ease),background .35s}
+  .po-dots button.on{width:26px;background:linear-gradient(90deg,var(--gold-l),var(--sun-l))}
+
+  /* story & sections: tighter rhythm */
+  .st,.about{padding:9vh 6vw}
+  .st-art{height:min(80vw,380px)}
+  .or-head{margin-bottom:44px}
+  .ways{margin-top:8vh;border-radius:24px}
+
+  /* made for your life: compact three-up row */
+  .st3{padding:11vh 5vw 12vh}
+  .st3 .lead{margin:14px auto 40px;font-size:15px}
+  .life{grid-template-columns:repeat(3,1fr);max-width:none;gap:0;margin-bottom:44px}
+  .lc{padding:4px 6px}
+  .lc+.lc::before{left:0;right:auto;top:10%;bottom:10%;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--gold) 30%,var(--sun) 70%,transparent)}
+  .lc svg{width:22px;height:22px;margin-bottom:8px}
+  .lc h3{font-size:18px}
+  .lc h3 em{font-size:clamp(34px,11vw,52px)}
+  .lc p{font-size:12.5px;line-height:1.35;margin-top:6px}
+  .life-plate{width:86px;border-width:4px;opacity:1}
+  .lp1{left:-24px;top:-12px}.lp2{right:-24px;top:auto;bottom:-10px}
+
+  /* quote */
+  .quote{padding:12vh 7vw}
+  .quote .qf{width:96px;opacity:.9}.q1{left:-26px;top:5%}.q2{right:-26px;bottom:5%}
+
+  /* contact: tappable rows */
+  .contact{gap:28px}
+  .c-list li{padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 10px 24px -18px rgba(11,46,28,.5);align-items:flex-start}
+
+  /* product detail: room for the sticky enquire bar */
+  .pd{padding-bottom:4vh}
+  .pd-stage{padding:6vh 10% 5vh}
+  body:has(.stick) .foot{padding-bottom:100px}
+}
+
+@media (max-width:640px){
+  /* footer: centred brand, two link columns, contact card */
+  .foot{padding:56px 6vw 26px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:34px 18px;padding-bottom:30px}
+  .foot-grid>div:first-child{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .foot-logo{height:46px;margin-bottom:12px}
+  .foot p{font-size:14px}
+  .social{justify-content:center;margin-top:18px}
+  .foot h4{margin-bottom:14px}
+  .foot-grid a,.foot-grid span{font-size:14px;margin-bottom:9px}
+  .foot-grid>div:last-child{grid-column:1/-1;padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.03)}
+  .foot-bar{flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:12px}
+
+  .rh-art{width:min(300px,74vw)}
+  .rd{padding-top:calc(var(--navh) + 3vh)}
+  .rd-ing{padding:24px}
+}
+
+/* mobile menu: full-screen sheet (the nav's blur would otherwise trap it inside the bar) */
+@media (max-width:960px){
+  .menu-open .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--forest)}
+  #menu{inset:0 0 auto;height:100svh;justify-content:flex-start;padding:calc(var(--navh) + 6vh) 8vw 40px;gap:2px;
+    background:radial-gradient(70% 40% at 50% 100%,rgba(240,128,42,.28),transparent 70%),var(--forest)}
+  #menu>a,.has-sub>a{width:100%;justify-content:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .has-sub{width:100%}
+  .sub{padding:12px 0 16px}
+  #menu>*{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .menu-open #menu>*{opacity:1;transform:none}
+  .menu-open #menu>:nth-child(2){transition-delay:.05s}.menu-open #menu>:nth-child(3){transition-delay:.1s}
+  .menu-open #menu>:nth-child(4){transition-delay:.15s}.menu-open #menu>:nth-child(5){transition-delay:.2s}
+  #menu a.active{color:var(--gold-l)}
+}

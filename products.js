@@ -83,3 +83,4 @@ function detail(p){
 /* ?id=… opens a product; ?cat=… opens that range's first product; nothing shows the poster */
 const cat=q.get('cat'),cur=P.find(p=>p.id===q.get('id'))||(FAM[cat]&&P.find(p=>p.cat===cat));
 cur?detail(cur):list();
+posterDots();

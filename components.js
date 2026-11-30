@@ -97,3 +97,17 @@ function posterHTML(o={}){
 </section>`;
 }
 document.querySelectorAll('.poster-slot').forEach(e=>e.outerHTML=posterHTML({id:e.dataset.id,title:e.dataset.title}));
+/* on phones the three ranges become a swipe carousel – add page dots that follow the swipe */
+function posterDots(){
+  document.querySelectorAll('.po-stage').forEach(st=>{
+    if(st.nextElementSibling?.classList.contains('po-dots'))return;
+    const cols=[...st.children];
+    st.insertAdjacentHTML('afterend',`<div class="po-dots" role="tablist">${cols.map((c,i)=>`<button aria-label="${c.querySelector('h3').textContent}"${i?'':' class="on"'}></button>`).join('')}</div>`);
+    const dots=[...st.nextElementSibling.children];
+    dots.forEach((d,i)=>d.onclick=()=>st.scrollTo({left:cols[i].offsetLeft-(st.clientWidth-cols[i].clientWidth)/2,behavior:'smooth'}));
+    st.addEventListener('scroll',()=>{const mid=st.scrollLeft+st.clientWidth/2;let k=0,b=1e9;
+      cols.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<b){b=d;k=i}});
+      dots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
+  });
+}
+posterDots();
