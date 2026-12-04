@@ -67,19 +67,49 @@ if(ft)ft.outerHTML=`
 </footer>`;
 document.querySelectorAll('[data-c]').forEach(e=>{const k=e.dataset.c,v=NATUURA[k];e.textContent=v;if(k==='phone')e.href='tel:'+v.replace(/\s/g,'');if(k==='email')e.href='mailto:'+v});
 
-/* PRODUCT POSTER – three packs on podiums. Every pack and variant opens its product page. */
+/* PRODUCT POSTER – PureByNature 4K showcase card + range podiums for product pages. */
+/* Temporary static showcase config – designed to be replaced dynamically via the admin panel backend later. */
+const SHOWCASE_MEDIA={
+  src:'assets/showcase-4k.jpg',
+  srcset:'assets/showcase-hd.jpg 1920w, assets/showcase-4k.jpg 3840w',
+  sizes:'(max-width: 960px) 94vw, min(1320px, 92vw)',
+  alt:'Natura Traditional Foods Showcase – Instant Idiyappam, Idiyappa Flour and Vathal'
+};
 const RANGE=[
   {k:'idiyappam',name:'Instant Idiyappam',img:'assets/packs/instant-idiyappam.webp',v:[['white','White Rice'],['red','Red Rice'],['ragi','Ragi']]},
   {k:'flour',name:'Idiyappa Flour',img:'assets/packs/idiyappa-flour.webp',v:[['white','White Rice'],['red','Red Rice'],['ragi','Ragi']]},
   {k:'vathal',name:'Vathal',img:'assets/packs/vathal.webp',v:[['onion','Onion'],['pirandai','Pirandai']]}
 ];
-/* one pack per variant, fanned out; each pack opens its own variant page */
+/* #PureByNature renders the full 4K showcase card (admin-managed in future); product detail pages use 'Explore the range' podiums. */
 function posterHTML(o={}){
-  return `<section class="poster" id="${o.id||'products'}" data-spy="products">
+  const isRange=o.mode==='podiums'||Boolean(o.title);
+  if(isRange){
+    return `<section class="poster" id="${o.id||'products'}" data-spy="products">
+    <div class="po-top">
+      <img class="po-logo" src="assets/logo-white.png" alt="Natuura">
+      <div class="po-head">
+        <h2>${o.title||'<span>#</span>PureByNature'}</h2>
+        <ul class="po-feat">
+          <li><svg><use href="#i-grain"/></svg>Pure grain</li>
+          <li><svg><use href="#i-star"/></svg>Age-old taste</li>
+          <li><svg><use href="#i-clock"/></svg>Quick to cook</li>
+        </ul>
+      </div>
+    </div>
+    <div class="po-stage">
+      ${RANGE.map((r,i)=>`<div class="po-col c${i+1}">
+        <h3>${r.name}</h3>
+        <div class="po-packs n${r.v.length}">${r.v.map(([k,l])=>`<a class="pk" href="products.html?id=${r.k}-${k}" aria-label="${r.name} – ${l}"><img src="${r.img}" alt="Natuura ${r.name} ${l} pack" loading="lazy"><span>${l}</span></a>`).join('')}</div>
+        <div class="podium"></div>
+      </div>`).join('')}
+    </div>
+  </section>`;
+  }
+  return `<section class="poster poster-showcase" id="${o.id||'products'}" data-spy="products">
   <div class="po-top">
     <img class="po-logo" src="assets/logo-white.png" alt="Natuura">
     <div class="po-head">
-      <h2>${o.title||'<span>#</span>PureByNature'}</h2>
+      <h2><span>#</span>PureByNature</h2>
       <ul class="po-feat">
         <li><svg><use href="#i-grain"/></svg>Pure grain</li>
         <li><svg><use href="#i-star"/></svg>Age-old taste</li>
@@ -87,15 +117,23 @@ function posterHTML(o={}){
       </ul>
     </div>
   </div>
-  <div class="po-stage">
-    ${RANGE.map((r,i)=>`<div class="po-col c${i+1}">
-      <h3>${r.name}</h3>
-      <div class="po-packs n${r.v.length}">${r.v.map(([k,l])=>`<a class="pk" href="products.html?id=${r.k}-${k}" aria-label="${r.name} – ${l}"><img src="${r.img}" alt="Natuura ${r.name} ${l} pack" loading="lazy"><span>${l}</span></a>`).join('')}</div>
-      <div class="podium"></div>
-    </div>`).join('')}
+  <div class="po-showcase" data-admin-slot="purebynature-showcase">
+    <div class="po-showcase-frame">
+      <img id="purebynature-showcase-img" src="${SHOWCASE_MEDIA.src}" srcset="${SHOWCASE_MEDIA.srcset}" sizes="${SHOWCASE_MEDIA.sizes}" alt="${SHOWCASE_MEDIA.alt}" loading="lazy">
+    </div>
+    <div class="po-links" aria-label="Explore Natuura products">
+      ${RANGE.map(r=>`<a class="po-pill" href="products.html?cat=${r.k}"><span>${r.name}</span><b>&rarr;</b></a>`).join('')}
+      <a class="po-pill primary" href="products.html"><span>Explore all products</span><b>&rarr;</b></a>
+    </div>
   </div>
 </section>`;
 }
+/* Helper hook for future admin panel backend integration */
+window.setNatuuraShowcase=function(url,alt){
+  const im=document.getElementById('purebynature-showcase-img');
+  if(!im||!url)return;
+  im.removeAttribute('srcset');im.src=url;if(alt)im.alt=alt;
+};
 document.querySelectorAll('.poster-slot').forEach(e=>e.outerHTML=posterHTML({id:e.dataset.id,title:e.dataset.title}));
 /* on phones the three ranges become a swipe carousel – add page dots that follow the swipe */
 function posterDots(){

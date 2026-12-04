@@ -46,7 +46,7 @@ const $=document.getElementById('app'),q=new URLSearchParams(location.search);
 function list(){
   document.title='Our Products – Natuura';
   $.innerHTML=`<section class="page-h"><p class="crumb"><a href="index.html">Home</a> / Our Products</p><h1>Our <em>products</em></h1><p>Wholesome South Indian favourites. Tap a pack to see the details.</p></section>
-  ${posterHTML({id:'range'})}`;
+  ${posterHTML({id:'range',mode:'podiums'})}`;
 }
 
 function detail(p){
