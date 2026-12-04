@@ -13,6 +13,8 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 <symbol id="i-heart" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M16 27C6 20 4 13 8 9.5a6 6 0 0 1 8 1.5 6 6 0 0 1 8-1.5C28 13 26 20 16 27z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/></g></symbol>
 <symbol id="i-users" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="11" r="4.5"/><path d="M4 26c0-5 3.5-8 8-8s8 3 8 8"/><circle cx="22.5" cy="12" r="3.5"/><path d="M21 18.5c4 0 7 2.5 7 7"/></g></symbol>
+<symbol id="i-cloche" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M5 22a11 11 0 0 1 22 0"/><path d="M3 22h26M6 26h20"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 32 32"><path fill="currentColor" d="M11 8.5l13 7.5-13 7.5z"/></symbol>
 </svg>`);
 
 /* NAV */
