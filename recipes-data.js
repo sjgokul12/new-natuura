@@ -1,5 +1,5 @@
 /* Recipes – edit copy here.
-   imgs: photo names in assets/recipes-web (each has NAME.jpg, NAME-4k.jpg and a round NAME-c.jpg).
+   imgs: photo names in assets/recipes-web (card: NAME-card.webp, page: NAME-1x/-2x.webp, thumb: NAME-t.webp – rebuilt from the originals).
    Leave imgs empty to show the "photo coming soon" plate until a photo is added.
    group: special | gravy      veg: true | false */
 const RECIPE_GROUPS={special:['Idiyappam Specials','Classic and festive ways to enjoy idiyappam on its own.'],gravy:['With Gravies','Soft idiyappam paired with rich, slow-cooked gravies.']};
@@ -65,9 +65,11 @@ const RECIPE_IMG='assets/recipes-web/';
    a wavy edge with a gold curve, a save-heart, category, time, serves and a View Recipe button. */
 const vegMark=r=>`<svg class="vg-ok ${r.veg?'veg':'nv'}" role="img" aria-label="${r.veg?'Vegetarian':'Non-vegetarian'}"><use href="#i-check"/></svg>`;
 const RC_WAVE='<svg class="rc-wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C70 30 150 26 230 44S360 58 400 22V70H0Z" fill="currentColor"/><path d="M232 46C300 60 360 52 400 20" fill="none" stroke="#e9b03a" stroke-width="5" stroke-linecap="round"/></svg>';
+/* the first cards on a page load straight away; the rest as you scroll */
+let RECIPE_EAGER=8;
 const recipeFavs=()=>{try{return JSON.parse(localStorage.getItem('natuura-favs')||'[]')}catch(e){return[]}};
 const recipeCard=r=>{const fav=recipeFavs().includes(r.id);return `<article class="rcard" data-group="${r.group}" data-veg="${r.veg?'veg':'nv'}">
-  <div class="rc-photo">${r.imgs.length?`<img src="${RECIPE_IMG}${r.imgs[0]}.jpg" alt="${r.title}" loading="lazy">`:`<span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span>`}${RC_WAVE}</div>
+  <div class="rc-photo">${r.imgs.length?`<img src="${RECIPE_IMG}${r.imgs[0]}-card.webp" alt="${r.title}" loading="${RECIPE_EAGER>0&&RECIPE_EAGER--?'eager':'lazy'}" decoding="async" width="640" height="560">`:`<span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span>`}${RC_WAVE}</div>
   <button class="rc-fav${fav?' on':''}" type="button" data-fav="${r.id}" aria-pressed="${fav}" aria-label="Save ${r.title}"><svg><use href="#i-heart"/></svg></button>
   <div class="rc-info">
     <div class="rc-top">${vegMark(r)}<span>${RECIPE_GROUPS[r.group][0]}</span></div>

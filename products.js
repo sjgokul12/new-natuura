@@ -27,7 +27,7 @@ const FAM={
   facts:[['sun','Sun-dried'],['star','Traditional recipe'],['pan','Ready to fry']],
   prep:['Heat oil in a pan.','Fry a few pieces at a time until crisp.','Drain and enjoy with rice, rasam or curd rice.'],
   x:{
-   ing:'Rice, Ginger, Sago, Salt and Asafoetida',
+   ing:'Rice, Sago, Salt and Asafoetida',
    per:'Serving size 1 cup (100g)',
    nut:[['Calories','357 kcal'],['Fat','0.94 g'],['Trans Fat','0 g'],['Carbohydrates','78.81 g'],['Protein','8.21 g'],['Dietary Fiber','1.16 g'],['Sodium','866 mg'],['Calcium','78.2 mg'],['Potassium','343 mg']],
    store:'Store in a cool, dry place away from direct sunlight. Once opened, store the contents in an air-tight container for better quality.',
@@ -74,7 +74,7 @@ function detail(p){
   <div class="pd2-art">
     <span class="pd2-blob" aria-hidden="true"></span>
     <span class="pd2-board" aria-hidden="true"></span>
-    <img id="big" class="pd2-pack" src="${p.img}" alt="${p.fam} ${p.v} pack">
+    <img id="big" class="pd2-pack" fetchpriority="high" src="${p.img}" alt="${p.fam} ${p.v} pack">
     <span class="pd2-grain g1" aria-hidden="true"></span><span class="pd2-grain g2" aria-hidden="true"></span>
     ${x?`<div class="gal"><button class="on" data-i="0">Front of pack</button><button data-i="1">Pack information</button></div>`:''}
   </div>

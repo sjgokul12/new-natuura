@@ -3,7 +3,15 @@
 const $=document.getElementById('app'),id=new URLSearchParams(location.search).get('id');
 const r=RECIPES.find(x=>x.id===id);
 const nVeg=RECIPES.filter(x=>x.veg).length;
-const big=(im,cls='')=>`<img class="${cls}" src="${RECIPE_IMG}${im}.jpg" srcset="${RECIPE_IMG}${im}.jpg 1x, ${RECIPE_IMG}${im}-4k.jpg 2x"`;
+/* big recipe photo: start with the card photo (already cached from the list) so it shows instantly,
+   then swap in the sharp version as soon as it has downloaded */
+const big=(im,cls='')=>`<img class="${cls} rd2-prog" src="${RECIPE_IMG}${im}-card.webp" data-im="${im}"`;
+function sharpen(img,im){
+  const hi=new Image();hi.decoding='async';
+  hi.srcset=`${RECIPE_IMG}${im}-1x.webp 1x, ${RECIPE_IMG}${im}-2x.webp 2x`;hi.src=`${RECIPE_IMG}${im}-1x.webp`;
+  const swap=()=>{if(img.dataset.im!==im)return;img.srcset=hi.srcset;img.src=hi.currentSrc||hi.src;img.classList.add('sharp')};
+  if(hi.complete&&hi.naturalWidth)swap();else hi.onload=swap;
+}
 
 function grid(){
   document.title='Recipes – Natuura';
@@ -45,11 +53,11 @@ function one(r){
   const words=r.title.split(' '),last=words.pop(),ic=n=>`<svg><use href="#i-${n}"/></svg>`;
   const media=r.imgs.length
     ?`<div class="rd2-big">${big(r.imgs[0])} id="rbig" alt="${r.title}"></div>
-      ${r.imgs.length>1?`<div class="rd-thumbs">${r.imgs.map((im,i)=>`<button class="${i?'':'on'}" data-im="${im}" aria-label="Photo ${i+1}"><img src="${RECIPE_IMG}${im}-c.jpg" alt=""></button>`).join('')}</div>`:''}`
+      ${r.imgs.length>1?`<div class="rd-thumbs">${r.imgs.map((im,i)=>`<button class="${i?'':'on'}" data-im="${im}" aria-label="Photo ${i+1}"><img src="${RECIPE_IMG}${im}-t.webp" alt=""></button>`).join('')}</div>`:''}`
     :`<div class="rd2-big soon ${r.group}"><span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span></div>`;
   const half=Math.ceil(r.ing.length/2),col=a=>`<ul>${a.map(i=>`<li><label><input type="checkbox"><span>${i}</span></label></li>`).join('')}</ul>`;
   const prep=['Keep all the ingredients measured and ready before you start.','Prepare Natuura Instant Idiyappam as directed on the pack and keep it warm.'];
-  const side=r.group==='gravy'?{img:'r1-sq.jpg',badge:`Perfect with<br>${last}`}:{img:(r.imgs[1]||r.imgs[0]||'coconut-milk')+'-c.jpg',badge:'Made with<br>Natuura'};
+  const side=r.group==='gravy'?{img:'r1-sq.webp',badge:`Perfect with<br>${last}`}:{img:(r.imgs[1]||r.imgs[0]||'coconut-milk')+'-card.webp',badge:'Made with<br>Natuura'};
   $.innerHTML=`<section class="rd2">
     <div class="rd2-media">${media}</div>
     <div class="rd2-info">
@@ -72,12 +80,15 @@ function one(r){
     <div class="rd2-side"><img src="${RECIPE_IMG}${side.img}" alt="" loading="lazy"><span class="rd2-badge">${side.badge}</span></div>
   </section>
   <section class="rec-more"><h2>See more <em>recipes</em></h2><div class="rgrid">${RECIPES.filter(x=>x.id!==r.id&&x.group===r.group).concat(RECIPES.filter(x=>x.group!==r.group)).slice(0,4).map(recipeCard).join('')}</div></section>`;
+  const rb=document.getElementById('rbig');if(rb)sharpen(rb,rb.dataset.im);
+  /* warm the other photos of this recipe and the 'see more' recipes */
+  r.imgs.slice(1).forEach(k=>{const i=new Image();i.src=`${RECIPE_IMG}${k}-card.webp`});
   const tb=[...$.querySelectorAll('.rd2-tabs button')],pn=[...$.querySelectorAll('.rd2-pane')];
   tb.forEach((t,i)=>t.onclick=()=>tb.forEach((z,j)=>{z.classList.toggle('on',i===j);pn[j].classList.toggle('on',i===j)}));
   $.querySelectorAll('.rd-thumbs button').forEach(b=>b.onclick=()=>{
     $.querySelectorAll('.rd-thumbs button').forEach(z=>z.classList.toggle('on',z===b));
     const im=document.getElementById('rbig'),k=b.dataset.im;
-    im.srcset=`${RECIPE_IMG}${k}.jpg 1x, ${RECIPE_IMG}${k}-4k.jpg 2x`;im.src=`${RECIPE_IMG}${k}.jpg`;
+    im.removeAttribute('srcset');im.classList.remove('sharp');im.dataset.im=k;im.src=`${RECIPE_IMG}${k}-card.webp`;sharpen(im,k);
   });
 }
 r?one(r):grid();

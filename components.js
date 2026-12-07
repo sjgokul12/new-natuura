@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 /* NAV */
 document.getElementById('site-nav').outerHTML=`
 <header class="nav solid" id="nav">
-  <a href="index.html" class="logo" aria-label="Natuura home"><img src="assets/logo-nav.png" alt="Natuura"></a>
+  <a href="index.html" class="logo" aria-label="Natuura home"><img src="assets/logo-nav.webp" alt="Natuura" width="110" height="38"></a>
   <nav id="menu" aria-label="Main">
     <a href="index.html#top" data-n="home">Home</a>
     <div class="has-sub"><a href="index.html#products" data-n="products">Our Products <i>+</i></a>
@@ -83,8 +83,8 @@ document.querySelectorAll('[data-c]').forEach(e=>{const k=e.dataset.c,v=NATUURA[
 /* PRODUCT POSTER – Full-screen 4K showcase banner on home + range podiums on product pages. */
 /* Temporary static showcase config – designed to be replaced dynamically via the admin panel backend later. */
 const SHOWCASE_MEDIA={
-  src:'assets/showcase-4k.jpg',
-  srcset:'assets/showcase-hd.jpg 1920w, assets/showcase-4k.jpg 3840w',
+  src:'assets/showcase-1920.webp',
+  srcset:'assets/showcase-1280.webp 1280w, assets/showcase-1920.webp 1920w, assets/showcase-3840.webp 3840w',
   sizes:'100vw',
   alt:'Natuura Idiyappam assortment – Vathal, Sprouted Ragi and Red Rice Instant Idiyappam, and Idiyappam & Puttu flours'
 };
@@ -120,7 +120,7 @@ function posterHTML(o={}){
     <div class="po-stage">
       ${RANGE.map((r,i)=>`<div class="po-col c${i+1}">
         <h3>${r.name}</h3>
-        <div class="po-packs n${r.v.length}">${r.v.map(([k,l])=>`<a class="pk" href="products.html?id=${r.k}-${k}" aria-label="${r.name} – ${l}"><img src="${packSm(r.k+'-'+k)}" alt="Natuura ${r.name} ${l} pack" loading="lazy"><span>${l}</span></a>`).join('')}</div>
+        <div class="po-packs n${r.v.length}">${r.v.map(([k,l])=>`<a class="pk" href="products.html?id=${r.k}-${k}" aria-label="${r.name} – ${l}"><img src="${packSm(r.k+'-'+k)}" alt="Natuura ${r.name} ${l} pack" loading="lazy" decoding="async"><span>${l}</span></a>`).join('')}</div>
         <div class="podium"></div>
       </div>`).join('')}
     </div>
@@ -141,8 +141,8 @@ const SHOWCASE_PACKS=[
 function showcaseHTML(o={}){
   return `<section class="poster poster-showcase" id="${o.id||'products'}" data-spy="products" data-admin-slot="purebynature-showcase">
   <div class="sc-wrap" role="link" tabindex="0" aria-label="See all Natuura products" onclick="if(!event.target.closest('a'))location.href='products.html'" onkeydown="if(event.key==='Enter')location.href='products.html'">
-    <img id="purebynature-showcase-img" class="po-full" src="${SHOWCASE_MEDIA.src}" srcset="${SHOWCASE_MEDIA.srcset}" sizes="${SHOWCASE_MEDIA.sizes}" alt="${SHOWCASE_MEDIA.alt}" loading="lazy">
-    ${SHOWCASE_PACKS.map(([id,l,x,y,w,h])=>`<a class="sc-hot" href="products.html?id=${id}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--sc-img:url(assets/showcase-hd.jpg);--bs:${(1e4/w).toFixed(2)}% ${(1e4/h).toFixed(2)}%;--bp:${(x/(100-w)*100).toFixed(2)}% ${(y/(100-h)*100).toFixed(2)}%" aria-label="${l}"><span>${l} <b>&rarr;</b></span></a>`).join('')}
+    <img id="purebynature-showcase-img" class="po-full" src="${SHOWCASE_MEDIA.src}" srcset="${SHOWCASE_MEDIA.srcset}" sizes="${SHOWCASE_MEDIA.sizes}" alt="${SHOWCASE_MEDIA.alt}" loading="lazy" decoding="async">
+    ${SHOWCASE_PACKS.map(([id,l,x,y,w,h])=>`<a class="sc-hot" href="products.html?id=${id}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--sc-img:url(assets/showcase-1280.webp);--bs:${(1e4/w).toFixed(2)}% ${(1e4/h).toFixed(2)}%;--bp:${(x/(100-w)*100).toFixed(2)}% ${(y/(100-h)*100).toFixed(2)}%" aria-label="${l}"><span>${l} <b>&rarr;</b></span></a>`).join('')}
     <span class="sc-cta">Explore all products <b>&rarr;</b></span>
   </div>
 </section>`;
@@ -168,3 +168,28 @@ function posterDots(){
   });
 }
 posterDots();
+
+/* SPEED: warm up the next page before it is opened.
+   On hover / touch of an internal link we prefetch the page and its main image
+   (product pack or recipe photo), so the next screen shows instantly. */
+(function(){
+  const done=new Set();
+  const warm=url=>{if(done.has(url))return;done.add(url);const l=document.createElement('link');l.rel='prefetch';l.href=url;document.head.appendChild(l)};
+  const img=src=>{if(!src||done.has(src))return;done.add(src);const i=new Image();i.decoding='async';i.src=src};
+  function ahead(a){
+    if(!a||a.origin!==location.origin||a.target||a.hasAttribute('download'))return;
+    const u=new URL(a.href);if(u.pathname===location.pathname&&u.search===location.search)return;
+    warm(u.pathname+u.search);
+    const id=u.searchParams.get('id');
+    if(u.pathname.endsWith('products.html')){warm('products.js');if(id&&typeof PACK!=='undefined')img(PACK[id])}
+    if(u.pathname.endsWith('recipes.html')){warm('recipes.js');warm('recipes-data.js');warm('assets/recipes-bg.jpg');
+      if(id&&typeof RECIPES!=='undefined'){const r=RECIPES.find(x=>x.id===id);if(r&&r.imgs[0]){img(`assets/recipes-web/${r.imgs[0]}-card.webp`);img(`assets/recipes-web/${r.imgs[0]}-1x.webp`)}}}
+  }
+  const on=e=>ahead(e.target.closest&&e.target.closest('a[href]'));
+  document.addEventListener('pointerover',on,{passive:true});
+  document.addEventListener('touchstart',on,{passive:true});
+  document.addEventListener('focusin',on);
+  /* when idle, quietly fetch the other main pages */
+  const idle=()=>['index.html','products.html','recipes.html'].forEach(p=>{if(!location.pathname.endsWith(p))warm(p)});
+  window.requestIdleCallback?requestIdleCallback(idle,{timeout:3000}):setTimeout(idle,1500);
+})();

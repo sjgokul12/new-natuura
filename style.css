@@ -1054,3 +1054,34 @@ body.rdpage::before{background:radial-gradient(120% 60% at -12% -22%,#f59a2c 0 2
    =================================================================== */
 .hero.hero-full{width:min(92vw,1520px);margin:calc(var(--navh) + 18px) auto 18px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(60,30,5,.55)}
 @media (max-width:960px){.hero.hero-full{width:94vw;margin:calc(var(--navh) + 10px) auto 12px;border-radius:16px}}
+
+/* ===================================================================
+   SMOOTHNESS: page crossfade, lighter animations, faster rendering
+   =================================================================== */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+.nav{view-transition-name:site-nav}
+/* fixed decorative layers get their own GPU layer so scrolling stays smooth */
+body.pd-page::before,body.rpage::before{will-change:transform;transform:translateZ(0)}
+/* product blob: animate with transform only (border-radius morphing repaints every frame) */
+.pd2-blob{animation:pdblob2 16s ease-in-out infinite;will-change:transform}
+@keyframes pdblob2{50%{transform:rotate(5deg) scale(1.03)}}
+.pd2-art.swap .pd2-blob{animation:pdpulse .75s var(--ease),pdblob2 16s ease-in-out .75s infinite}
+/* showcase shimmer: fade a pre-drawn glow instead of animating box-shadow */
+.sc-hot{animation:none}
+.sc-hot::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(255,214,140,.85),0 0 40px rgba(255,190,90,.55);opacity:0;animation:scglow 6s ease-in-out infinite;pointer-events:none}
+.sc-hot:nth-of-type(2)::before{animation-delay:1s}.sc-hot:nth-of-type(3)::before{animation-delay:2s}.sc-hot:nth-of-type(4)::before{animation-delay:3s}.sc-hot:nth-of-type(5)::before{animation-delay:4s}.sc-hot:nth-of-type(6)::before{animation-delay:5s}
+@keyframes scglow{0%,82%,100%{opacity:0}88%{opacity:1}}
+.sc-wrap .sc-hot:hover::before{animation:none;opacity:0}
+/* skip rendering work for sections that are off screen */
+.st,.about,.quote,.contact,.foot,.rec-more,.pstrip{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* images: show a soft tone while loading, never a white flash */
+.pl,.life-plate,.qf,.or-img,.rc-photo,.rd2-big,.rd2-side,.sc-wrap{background-color:#e9dcc6}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* banner fits completely in the first screen: width is limited by the screen height too */
+.hero.hero-full{width:min(92vw,1520px,calc((100svh - var(--navh) - 36px) * 1672 / 941))}
+@media (max-width:960px){.hero.hero-full{width:min(94vw,calc((100svh - var(--navh) - 22px) * 1672 / 941))}}
+/* recipe photo: tiny sharpen-in when the full version replaces the card photo */
+.rd2-prog{transition:filter .35s ease}
+.rd2-prog:not(.sharp){filter:saturate(1.02) blur(.4px)}
