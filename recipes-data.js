@@ -61,16 +61,22 @@ const RECIPES=[
 RECIPES.forEach(r=>r.product='idiyappam');
 
 const RECIPE_IMG='assets/recipes-web/';
-/* round plate image, or a designed placeholder when there is no photo yet */
-const recipePlate=r=>r.imgs.length
-  ?`<img src="${RECIPE_IMG}${r.imgs[0]}-c.jpg" alt="${r.title}" loading="lazy">${r.imgs[1]?`<img class="alt" src="${RECIPE_IMG}${r.imgs[1]}-c.jpg" alt="" loading="lazy">`:''}`
-  :`<span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span>`;
-const vegMark=r=>`<span class="vg ${r.veg?'veg':'nv'}" title="${r.veg?'Vegetarian':'Non-vegetarian'}" aria-label="${r.veg?'Vegetarian':'Non-vegetarian'}"></span>`;
-const recipeCard=r=>`<a class="rcard${r.imgs.length?'':' soon'}" href="recipes.html?id=${r.id}" data-group="${r.group}" data-veg="${r.veg?'veg':'nv'}">
-  <div class="rc-plate">${recipePlate(r)}</div>
+/* Recipe card (matches the Recipes page design): one photo – no hover swap or rotation –
+   a wavy edge with a gold curve, a save-heart, category, time, serves and a View Recipe button. */
+const vegMark=r=>`<svg class="vg-ok ${r.veg?'veg':'nv'}" role="img" aria-label="${r.veg?'Vegetarian':'Non-vegetarian'}"><use href="#i-check"/></svg>`;
+const RC_WAVE='<svg class="rc-wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C70 30 150 26 230 44S360 58 400 22V70H0Z" fill="currentColor"/><path d="M232 46C300 60 360 52 400 20" fill="none" stroke="#e9b03a" stroke-width="5" stroke-linecap="round"/></svg>';
+const recipeFavs=()=>{try{return JSON.parse(localStorage.getItem('natuura-favs')||'[]')}catch(e){return[]}};
+const recipeCard=r=>{const fav=recipeFavs().includes(r.id);return `<article class="rcard" data-group="${r.group}" data-veg="${r.veg?'veg':'nv'}">
+  <div class="rc-photo">${r.imgs.length?`<img src="${RECIPE_IMG}${r.imgs[0]}.jpg" alt="${r.title}" loading="lazy">`:`<span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span>`}${RC_WAVE}</div>
+  <button class="rc-fav${fav?' on':''}" type="button" data-fav="${r.id}" aria-pressed="${fav}" aria-label="Save ${r.title}"><svg><use href="#i-heart"/></svg></button>
   <div class="rc-info">
     <div class="rc-top">${vegMark(r)}<span>${RECIPE_GROUPS[r.group][0]}</span></div>
-    <h3>${r.title}</h3>
+    <h3><a href="recipes.html?id=${r.id}">${r.title}</a></h3>
     <div class="rc-meta"><span><svg><use href="#i-clock"/></svg>${r.time}</span><span><svg><use href="#i-users"/></svg>Serves ${r.serves}</span></div>
-    <span class="rc-link">View recipe <b>&rarr;</b></span>
-  </div></a>`;
+    <a class="rc-btn" href="recipes.html?id=${r.id}" tabindex="-1" aria-hidden="true">View Recipe <b>&rarr;</b></a>
+  </div></article>`};
+/* save-heart: remembered on this device */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;
+  const id=b.dataset.fav,f=recipeFavs(),on=!f.includes(id),next=on?[...f,id]:f.filter(x=>x!==id);
+  try{localStorage.setItem('natuura-favs',JSON.stringify(next))}catch(err){}
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})});

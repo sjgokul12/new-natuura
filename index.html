@@ -7,54 +7,39 @@
 <title>Natuura – Tradition, Made Delicious</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/banners/hero-main-hd.jpg" imagesrcset="assets/banners/hero-main-hd.jpg 1920w, assets/banners/hero-main-4k.jpg 3840w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/banners/hero-1-hd.jpg" imagesrcset="assets/banners/hero-1-hd.jpg 1920w, assets/banners/hero-1-4k.jpg 3840w" imagesizes="100vw">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home" id="top">
 <div id="site-nav"></div>
 
-<!-- HERO: three full-screen 4K banners -->
-<section class="hero" id="hero" data-spy="home" aria-roledescription="carousel" aria-label="Natuura highlights">
+<!-- HERO: four full-screen 4K banners (assets/banners/New banner 1–4) with headline, text and buttons -->
+<section class="hero hero-full" id="hero" data-spy="home" aria-roledescription="carousel" aria-label="Natuura highlights">
   <div class="track" id="track">
-    <article class="slide on" aria-label="1 of 3">
-      <img class="bg" src="assets/banners/hero-main-hd.jpg" srcset="assets/banners/hero-main-hd.jpg 1920w, assets/banners/hero-main-4k.jpg 3840w" sizes="100vw" alt="Natuura idiyappam on a banana leaf with coconut milk, kurma and a Natuura pack">
+    <article class="slide on" aria-label="1 of 4" style="--op:72% 50%">
+      <img class="bg" src="assets/banners/hero-1-hd.jpg" srcset="assets/banners/hero-1-hd.jpg 1920w, assets/banners/hero-1-4k.jpg 3840w" sizes="100vw" alt="Natuura Instant Idiyappam pack with soft idiyappam, kurma and coconut milk">
       <div class="copy">
         <span class="eyebrow">Instant Idiyappam</span>
         <h1>Soft idiyappam,<br><em>ready in minutes.</em></h1>
-        <p>Fluffy strands of white rice, red rice and ragi &mdash; no grinding, no soaking, no fuss.</p>
+        <p>Fluffy strands of white rice, red rice and sprouted ragi &mdash; no grinding, no soaking, no fuss.</p>
         <div class="btns">
           <a class="btn" href="products.html?id=idiyappam-white">Discover Instant Idiyappam <b>&rarr;</b></a>
           <a class="btn ghost" href="recipes.html">Explore recipes</a>
         </div>
       </div>
     </article>
-    <article class="slide" aria-label="2 of 3">
-      <img class="bg" src="assets/banners/hero-biryani-hd.jpg" srcset="assets/banners/hero-biryani-hd.jpg 1920w, assets/banners/hero-biryani-4k.jpg 3840w" sizes="100vw" alt="Side view of steaming South Indian Idiyappam Biryani with whole spices and raita">
-      <div class="copy">
-        <span class="eyebrow">Idiyappam Biryani</span>
-        <h1>Spiced biryani,<br><em>made with idiyappam.</em></h1>
-        <p>Whole spices, caramelized onions and tender strands &mdash; a royal feast in minutes.</p>
-        <div class="btns">
-          <a class="btn" href="recipes.html?id=idiyappam-biryani">Try Biryani recipe <b>&rarr;</b></a>
-          <a class="btn ghost" href="products.html?id=idiyappam-white">Shop Instant Idiyappam</a>
-        </div>
-      </div>
+    <article class="slide" aria-label="2 of 4" style="--op:70% 50%" data-plain>
+      <img class="bg" src="assets/banners/hero-2-hd.jpg" srcset="assets/banners/hero-2-hd.jpg 1920w, assets/banners/hero-2-4k.jpg 3840w" sizes="70vw" alt="Natuura Sprouted Ragi Instant Idiyappam with ragi idiyappam on a banana leaf">
     </article>
-    <article class="slide" aria-label="3 of 3">
-      <img class="bg" src="assets/banners/hero-puttu-hd.jpg" srcset="assets/banners/hero-puttu-hd.jpg 1920w, assets/banners/hero-puttu-4k.jpg 3840w" sizes="100vw" alt="Side view of steaming layered Puttu on a banana leaf with kadala curry and bananas">
-      <div class="copy">
-        <span class="eyebrow">Traditional Puttu</span>
-        <h1>Layered puttu,<br><em>purely wholesome.</em></h1>
-        <p>Fluffy steamed rice and millet layers paired with grated coconut &amp; kadala curry.</p>
-        <div class="btns">
-          <a class="btn" href="products.html?id=flour-red">Shop Puttu Flour <b>&rarr;</b></a>
-          <a class="btn ghost" href="products.html">View all products</a>
-        </div>
-      </div>
+    <article class="slide" aria-label="3 of 4" style="--op:62% 50%" data-plain>
+      <img class="bg" src="assets/banners/hero-3-hd.jpg" srcset="assets/banners/hero-3-hd.jpg 1920w, assets/banners/hero-3-4k.jpg 3840w" sizes="70vw" alt="Idiyappam Biryani in a copper pot">
+    </article>
+    <article class="slide" aria-label="4 of 4" style="--op:68% 50%" data-plain>
+      <img class="bg" src="assets/banners/hero-4-hd.jpg" srcset="assets/banners/hero-4-hd.jpg 1920w, assets/banners/hero-4-4k.jpg 3840w" sizes="70vw" alt="Puttu with coconut and cashews">
     </article>
   </div>
-  <div class="hctl"><button class="rb" id="prev" aria-label="Previous slide">&larr;</button><span id="cnt">01 / 03</span><button class="rb" id="next" aria-label="Next slide">&rarr;</button></div>
-  <div class="dots" id="dots"><button aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+  <div class="hctl"><button class="rb" id="prev" aria-label="Previous banner">&larr;</button><span id="cnt">01 / 04</span><button class="rb" id="next" aria-label="Next banner">&rarr;</button></div>
+  <div class="dots" id="dots"><button aria-label="Banner 1"></button><button aria-label="Banner 2"></button><button aria-label="Banner 3"></button><button aria-label="Banner 4"></button></div>
 </section>
 
 <!-- PRODUCTS: poster with the three packs -->
@@ -65,14 +50,14 @@
   <div class="st-in">
     <div class="st-copy">
       <span class="eyebrow">Natuura story</span>
-      <h2>Traditional goodness. <em>Modern convenience.</em></h2>
+      <h2>Traditional. <em>Modern convenience.</em></h2>
       <h3 class="hl">Life is busy. Good authentic food shouldn&rsquo;t be complicated.</h3>
       <p>In today&rsquo;s fast-paced world, finding time to prepare traditional food is becoming difficult. From busy mornings to quick evening meals, convenience often takes priority over mindful food choices.</p>
       <p class="big">At Natuura, we believe you shouldn&rsquo;t have to compromise on traditional food just because life is busy.</p>
     </div>
     <div class="st-art">
-      <div class="pl p1"><img src="assets/recipes-web/r1-sq.jpg" alt="Classic idiyappam" loading="lazy"></div>
-      <div class="pl p2"><img src="assets/recipes-web/r11-sq.jpg" alt="Lemon idiyappam" loading="lazy"></div>
+      <div class="pl p1"><img src="assets/recipes-web/photo-1.jpg" srcset="assets/recipes-web/photo-1.jpg 1x, assets/recipes-web/photo-1-2x.jpg 2x" alt="Fresh steamed idiyappam stacks" loading="lazy"></div>
+      <div class="pl p2"><img src="assets/recipes-web/photo-2.jpg" srcset="assets/recipes-web/photo-2.jpg 1x, assets/recipes-web/photo-2-2x.jpg 2x" alt="Soft idiyappam nests" loading="lazy"></div>
       <span class="stk s1">Busy mornings</span><span class="stk s2">Quick evening meals</span>
     </div>
   </div>
@@ -95,7 +80,7 @@
       </div>
       <div class="or-side r">
         <div class="or-item"><span class="or-n">03</span><h3>Less kitchen work</h3><p>We take care of most of the work, so you can enjoy it in minutes.</p></div>
-        <div class="or-item"><span class="or-n">04</span><h3>Mindful choices</h3><p>Less heavily processed food, and more food you can feel good about.</p></div>
+        <div class="or-item"><span class="or-n">04</span><h3>Mindful choices</h3><p>Less processed food, and more food you can feel good about.</p></div>
       </div>
     </div>
   </div>
@@ -107,8 +92,8 @@
 
 <section class="st st3" data-spy="story">
   <div class="life-bg" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
-  <div class="life-plate lp1" aria-hidden="true"><img src="assets/recipes-web/r13-sq.jpg" alt="" loading="lazy"></div>
-  <div class="life-plate lp2" aria-hidden="true"><img src="assets/recipes-web/r16-sq.jpg" alt="" loading="lazy"></div>
+  <div class="life-plate lp1" aria-hidden="true"><img src="assets/recipes-web/photo-3.jpg" srcset="assets/recipes-web/photo-3.jpg 1x, assets/recipes-web/photo-3-2x.jpg 2x" alt="" loading="lazy"></div>
+  <div class="life-plate lp2" aria-hidden="true"><img src="assets/recipes-web/photo-4.jpg" srcset="assets/recipes-web/photo-4.jpg 1x, assets/recipes-web/photo-4-2x.jpg 2x" alt="" loading="lazy"></div>
   <div class="st3-in">
     <h2>Made for <em>your life</em></h2>
     <p class="lead">Natuura fits into the rhythm of your day &mdash; quick to make, easy to love, and true to the taste you grew up with.</p>
@@ -137,7 +122,7 @@
 </section>
 
 <section class="quote">
-  <div class="qf q1"><img src="assets/recipes-web/r17-sq.jpg" alt="Sweet coconut idiyappam" loading="lazy"></div><div class="qf q2"><img src="assets/recipes-web/r15-sq.jpg" alt="Tomato masala idiyappam" loading="lazy"></div>
+  <div class="qf q1"><img src="assets/recipes-web/photo-5.jpg" srcset="assets/recipes-web/photo-5.jpg 1x, assets/recipes-web/photo-5-2x.jpg 2x" alt="Idiyappam with egg curry and coconut milk" loading="lazy"></div><div class="qf q2"><img src="assets/recipes-web/photo-6.jpg" srcset="assets/recipes-web/photo-6.jpg 1x, assets/recipes-web/photo-6-2x.jpg 2x" alt="Puttu on a banana leaf" loading="lazy"></div>
   <div class="q-in">
     <span class="qm">&ldquo;</span>
     <blockquote>It tastes like the kind of food you remember &mdash; only made a little easier for today.</blockquote>

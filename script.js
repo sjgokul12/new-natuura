@@ -2,7 +2,7 @@
   /* hero: crossfading banners with arrows, progress bars, swipe and autoplay */
   const hero = document.getElementById('hero'), slides = [...hero.querySelectorAll('.slide')], n = slides.length;
   const dots = [...document.querySelectorAll('#dots button')], cnt = document.getElementById('cnt');
-  const DELAY = 6500, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 2000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0, timer, x0 = null;
   function go(k) {
     i = (k + n) % n;

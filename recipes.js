@@ -3,93 +3,81 @@
 const $=document.getElementById('app'),id=new URLSearchParams(location.search).get('id');
 const r=RECIPES.find(x=>x.id===id);
 const nVeg=RECIPES.filter(x=>x.veg).length;
-const big=(im,cls='')=>`<img class="${cls}" src="${RECIPE_IMG}${im}.jpg" srcset="${RECIPE_IMG}${im}.jpg 1800w, ${RECIPE_IMG}${im}-4k.jpg 3840w" sizes="(max-width:960px) 100vw, 60vw"`;
+const big=(im,cls='')=>`<img class="${cls}" src="${RECIPE_IMG}${im}.jpg" srcset="${RECIPE_IMG}${im}.jpg 1x, ${RECIPE_IMG}${im}-4k.jpg 2x"`;
 
 function grid(){
   document.title='Recipes – Natuura';
-  const filters=[['all','All',RECIPES.length],['special','Idiyappam Specials',RECIPES.filter(x=>x.group==='special').length],['gravy','With Gravies',RECIPES.filter(x=>x.group==='gravy').length],['veg','Veg',nVeg],['nv','Non-veg',RECIPES.length-nVeg]];
-  const featured=[
-    {id:'idiyappam-biryani',img:'biryani-1-c.jpg',alt:'Idiyappam Biryani'},
-    {id:'lemon-idiyappam',img:'lemon-1-c.jpg',alt:'Lemon Idiyappam'},
-    {id:'coconut-idiyappam',img:'coconut-1-c.jpg',alt:'Coconut Idiyappam'},
-    {id:'mutton-gravy-idiyappam',img:'mutton-c.jpg',alt:'Mutton Gravy with Idiyappam'}
+  document.body.classList.add('rpage');
+  const cnt=f=>RECIPES.filter(x=>f==='all'||x.group===f||(x.veg?'veg':'nv')===f).length;
+  /* filter: [key, label, icon, heading, accent word, subtitle] */
+  const F=[
+    ['all','All Recipes','grid','Idiyappam','Recipes',`From classic specials to rich gravies &mdash; ${RECIPES.length} ways to enjoy idiyappam.`],
+    ['special','Idiyappam Specials','rice','Idiyappam','Specials',RECIPE_GROUPS.special[1]],
+    ['gravy','With Gravies','gravy','With','Gravies',RECIPE_GROUPS.gravy[1]],
+    ['veg','Veg','leaf','Veg','Recipes','Light, wholesome vegetarian ways to enjoy idiyappam.'],
+    ['nv','Non-veg','leg','Non-veg','Recipes','Hearty egg, chicken, mutton and paya pairings for idiyappam.']
   ];
-  $.innerHTML=`<section class="rh">
-    <span class="rh-wave" aria-hidden="true"></span>
-    <div class="rh-copy">
-      <p class="crumb"><a href="index.html">Home</a> <span aria-hidden="true">&rsaquo;</span> Recipes</p>
-      <span class="eyebrow"><svg class="eb-ico"><use href="#i-leaf"/></svg>Natuura kitchen</span>
-      <h1>Recipes <em>made</em><br><span class="u-easy"><em>easy</em><svg class="rh-swoosh" viewBox="0 0 180 18" aria-hidden="true"><path d="M4 13C55 3 125 3 176 11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span></h1>
-      <p class="rh-lead">From a sweet coconut-milk breakfast to a Sunday mutton gravy &mdash; ${RECIPES.length} ways to enjoy idiyappam.</p>
-      <ul class="rh-stats">
-        <li><span class="st-ico"><svg><use href="#i-cloche"/></svg></span><span><b>${RECIPES.length}</b><small>Recipes</small></span></li>
-        <li><span class="st-ico"><svg><use href="#i-leaf"/></svg></span><span><b>${nVeg}</b><small>Vegetarian</small></span></li>
-        <li><span class="st-ico"><svg><use href="#i-clock"/></svg></span><span><b>10</b><small>Min. Starts From</small></span></li>
-      </ul>
-      <div class="rh-cta">
-        <a class="btn rh-btn" href="#recipes-toolbar">Explore Recipes <b>&rarr;</b></a>
-        <a class="rh-play" id="rh-featured-link" href="recipes.html?id=${featured[0].id}"><span class="play-ring"><svg><use href="#i-play"/></svg></span><span>Watch Featured Recipe</span></a>
-      </div>
-    </div>
-    <div class="rh-art" aria-hidden="true">
-      <span class="rh-glow"></span>
-      <span class="rh-ring"></span>
-      <div class="rh-plate main"><img id="rh-main-img" src="${RECIPE_IMG}${featured[0].img}" alt="${featured[0].alt}"></div>
-      <div class="rh-plate s1"><img src="${RECIPE_IMG}lemon-1-c.jpg" alt="Lemon Idiyappam"></div>
-      <div class="rh-plate s2"><img src="${RECIPE_IMG}coconut-1-c.jpg" alt="Coconut Idiyappam"></div>
-    </div>
-    <div class="rh-dots" role="tablist" aria-label="Featured recipes">
-      ${featured.map((f,i)=>`<button class="${i?'':'on'}" data-idx="${i}" aria-label="${f.alt}" aria-selected="${!i}"></button>`).join('')}
+  $.innerHTML=`<section class="rx-head">
+    <div class="rx-copy">
+      <span class="rx-eyebrow">Recipes</span>
+      <h1 id="rx-title">${F[0][3]} <em>${F[0][4]}</em></h1>
+      <p id="rx-sub">${F[0][5]}</p>
     </div>
   </section>
-  <div class="rfilter" id="recipes-toolbar" role="toolbar" aria-label="Filter recipes"><div>${filters.map(([k,l,n],i)=>`<button data-f="${k}" class="${i?'':'on'}" aria-pressed="${!i}">${k==='veg'||k==='nv'?`<span class="vg ${k}"></span>`:''}${l}<small>${n}</small></button>`).join('')}</div></div>
-  ${Object.entries(RECIPE_GROUPS).map(([g,[t,s]])=>`<section class="rsec" data-sec="${g}">
-    <div class="rsec-h"><h2>${t.replace(/(\S+)$/,'<em>$1</em>')}</h2><p>${s}</p></div>
-    <div class="rgrid">${RECIPES.filter(x=>x.group===g).map(recipeCard).join('')}</div>
-  </section>`).join('')}`;
-  const rdots=[...$.querySelectorAll('.rh-dots button')],mImg=document.getElementById('rh-main-img'),fLink=document.getElementById('rh-featured-link');
-  rdots.forEach(d=>d.onclick=()=>{
-    const f=featured[Number(d.dataset.idx)];
-    rdots.forEach(z=>{z.classList.toggle('on',z===d);z.setAttribute('aria-selected',z===d)});
-    mImg.style.opacity='0';
-    setTimeout(()=>{mImg.src=RECIPE_IMG+f.img;mImg.alt=f.alt;mImg.style.opacity='1'},180);
-    fLink.href='recipes.html?id='+f.id;
-  });
-  const btns=[...$.querySelectorAll('.rfilter button')];
-  btns.forEach(b=>b.onclick=()=>{
+  <div class="rx-filter" role="toolbar" aria-label="Filter recipes"><div>${F.map(([k,l,ic],i)=>`<button data-f="${k}" class="f-${k}${i?'':' on'}" aria-pressed="${!i}"><svg><use href="#i-${ic}"/></svg>${l}<small>${cnt(k)}</small></button>`).join('')}</div></div>
+  <section class="rx-list"><div class="rgrid">${RECIPES.map(recipeCard).join('')}</div></section>`;
+  const btns=[...$.querySelectorAll('.rx-filter button')],t=document.getElementById('rx-title'),sub=document.getElementById('rx-sub');
+  btns.forEach((b,i)=>b.onclick=()=>{
     const f=b.dataset.f;
     btns.forEach(z=>{z.classList.toggle('on',z===b);z.setAttribute('aria-pressed',z===b)});
+    t.innerHTML=`${F[i][3]} <em>${F[i][4]}</em>`;sub.innerHTML=F[i][5];
     $.querySelectorAll('.rcard').forEach(c=>c.hidden=!(f==='all'||c.dataset.group===f||c.dataset.veg===f));
-    $.querySelectorAll('.rsec').forEach(s=>s.hidden=!s.querySelector('.rcard:not([hidden])'));
   });
 }
 
+const TIPS={
+  gravy:['Keep the gravy a little thinner than usual &ndash; idiyappam soaks it up.','Serve the idiyappam fresh and warm for the softest strands.','The gravy tastes even better the next day, so make a little extra.'],
+  special:['Cool the prepared idiyappam before tossing so the strands stay separate.','Toss gently with a fork rather than a spoon.','Serve straight away while it is warm and fluffy.']
+};
 function one(r){
+  document.body.classList.add('rpage','rdpage');
   document.title=`${r.title} – Natuura Recipes`;
+  const words=r.title.split(' '),last=words.pop(),ic=n=>`<svg><use href="#i-${n}"/></svg>`;
   const media=r.imgs.length
-    ?`<div class="rd-big">${big(r.imgs[0])} id="rbig" alt="${r.title}"></div>
+    ?`<div class="rd2-big">${big(r.imgs[0])} id="rbig" alt="${r.title}"></div>
       ${r.imgs.length>1?`<div class="rd-thumbs">${r.imgs.map((im,i)=>`<button class="${i?'':'on'}" data-im="${im}" aria-label="Photo ${i+1}"><img src="${RECIPE_IMG}${im}-c.jpg" alt=""></button>`).join('')}</div>`:''}`
-    :`<div class="rd-big soon ${r.group}"><span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span></div>`;
-  $.innerHTML=`<section class="rd">
-    <div class="rd-media">${media}</div>
-    <div class="rd-info">
-      <p class="crumb"><a href="index.html">Home</a> / <a href="recipes.html">Recipes</a> / ${r.title}</p>
-      <div class="rc-top">${vegMark(r)}<span>${RECIPE_GROUPS[r.group][0]}</span></div>
-      <h1>${r.title}</h1>
-      <p class="rd-intro">${r.intro}</p>
-      <ul class="rd-meta"><li><svg><use href="#i-clock"/></svg><span><small>Time</small>${r.time}</span></li><li><svg><use href="#i-users"/></svg><span><small>Serves</small>${r.serves}</span></li><li><svg><use href="#i-star"/></svg><span><small>Level</small>${r.level}</span></li></ul>
-      <a class="made-with" href="products.html?id=idiyappam-white"><img src="assets/packs/instant-idiyappam.webp" alt=""><span><small>Made with</small>Natuura Instant Idiyappam</span><b>&rarr;</b></a>
+    :`<div class="rd2-big soon ${r.group}"><span class="rc-soon"><svg><use href="#i-bowl"/></svg><small>Photo coming soon</small></span></div>`;
+  const half=Math.ceil(r.ing.length/2),col=a=>`<ul>${a.map(i=>`<li><label><input type="checkbox"><span>${i}</span></label></li>`).join('')}</ul>`;
+  const prep=['Keep all the ingredients measured and ready before you start.','Prepare Natuura Instant Idiyappam as directed on the pack and keep it warm.'];
+  const side=r.group==='gravy'?{img:'r1-sq.jpg',badge:`Perfect with<br>${last}`}:{img:(r.imgs[1]||r.imgs[0]||'coconut-milk')+'-c.jpg',badge:'Made with<br>Natuura'};
+  $.innerHTML=`<section class="rd2">
+    <div class="rd2-media">${media}</div>
+    <div class="rd2-info">
+      <p class="pd2-crumb"><a href="index.html">Home</a><span>›</span><a href="recipes.html">Recipes</a><span>›</span>${r.title}</p>
+      <span class="rd2-chip">${ic(r.group==='gravy'?'gravy':'rice')}${RECIPE_GROUPS[r.group][0]}</span>
+      <h1>${words.join(' ')} <em>${last}<svg viewBox="0 0 200 16" aria-hidden="true"><path d="M3 11C60 3 140 3 197 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+      <p class="rd2-intro">${r.intro}</p>
+      <ul class="rd2-meta"><li>${ic('clock')}<span><small>Time</small>${r.time}</span></li><li>${ic('users')}<span><small>Serves</small>${r.serves}</span></li><li>${ic('star')}<span><small>Level</small>${r.level}</span></li></ul>
+      <a class="rd2-made" href="products.html?id=idiyappam-white"><img src="assets/packs/flour-white-sm.webp" alt=""><span><small>Made with</small>Natuura Instant Idiyappam</span><b>&rarr;</b></a>
     </div>
   </section>
-  <section class="rd-body">
-    <div class="rd-ing"><h2>Ingredients</h2><ul>${r.ing.map(i=>`<li>${i}</li>`).join('')}</ul></div>
-    <div class="rd-steps"><h2>Method</h2><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+  <section class="rd2-panel">
+    <div class="rd2-body">
+      <div class="rd2-tabs" role="tablist"><button class="on">${ic('bowl')}Ingredients</button><button>${ic('chef')}Preparation</button><button>${ic('steps')}Method</button><button>${ic('bulbidea')}Tips</button></div>
+      <div class="rd2-pane on"><h2>Ingredients</h2><div class="rd2-cols">${col(r.ing.slice(0,half))}${col(r.ing.slice(half))}</div></div>
+      <div class="rd2-pane"><h2>Preparation</h2><ol class="rd2-steps">${prep.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+      <div class="rd2-pane"><h2>Method</h2><ol class="rd2-steps">${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+      <div class="rd2-pane"><h2>Tips</h2><ul class="rd2-tips">${TIPS[r.group].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div>
+    <div class="rd2-side"><img src="${RECIPE_IMG}${side.img}" alt="" loading="lazy"><span class="rd2-badge">${side.badge}</span></div>
   </section>
   <section class="rec-more"><h2>See more <em>recipes</em></h2><div class="rgrid">${RECIPES.filter(x=>x.id!==r.id&&x.group===r.group).concat(RECIPES.filter(x=>x.group!==r.group)).slice(0,4).map(recipeCard).join('')}</div></section>`;
+  const tb=[...$.querySelectorAll('.rd2-tabs button')],pn=[...$.querySelectorAll('.rd2-pane')];
+  tb.forEach((t,i)=>t.onclick=()=>tb.forEach((z,j)=>{z.classList.toggle('on',i===j);pn[j].classList.toggle('on',i===j)}));
   $.querySelectorAll('.rd-thumbs button').forEach(b=>b.onclick=()=>{
     $.querySelectorAll('.rd-thumbs button').forEach(z=>z.classList.toggle('on',z===b));
     const im=document.getElementById('rbig'),k=b.dataset.im;
-    im.srcset=`${RECIPE_IMG}${k}.jpg 1800w, ${RECIPE_IMG}${k}-4k.jpg 3840w`;im.src=`${RECIPE_IMG}${k}.jpg`;
+    im.srcset=`${RECIPE_IMG}${k}.jpg 1x, ${RECIPE_IMG}${k}-4k.jpg 2x`;im.src=`${RECIPE_IMG}${k}.jpg`;
   });
 }
 r?one(r):grid();
