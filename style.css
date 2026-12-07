@@ -1085,3 +1085,7 @@ body.pd-page::before,body.rpage::before{will-change:transform;transform:translat
 /* recipe photo: tiny sharpen-in when the full version replaces the card photo */
 .rd2-prog{transition:filter .35s ease}
 .rd2-prog:not(.sharp){filter:saturate(1.02) blur(.4px)}
+
+/* wider banners: less space around them, still whole and on the first screen */
+.hero.hero-full{width:min(96vw,1760px,calc((100svh - var(--navh) - 20px) * 1672 / 941));margin:calc(var(--navh) + 10px) auto 10px;border-radius:20px}
+@media (max-width:960px){.hero.hero-full{width:min(96vw,calc((100svh - var(--navh) - 16px) * 1672 / 941));margin:calc(var(--navh) + 8px) auto 10px;border-radius:14px}}
