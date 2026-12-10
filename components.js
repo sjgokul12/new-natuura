@@ -1,4 +1,6 @@
 /* Shared nav, footer, icons and the product poster. Contact details live here. */
+/* social links: put the real page addresses here */
+const SOCIAL={facebook:'https://www.facebook.com/',instagram:'https://www.instagram.com/'};
 const NATUURA={address:'Natura Food Products, No. 2, 1st Cross, Selva Nagar Extn., Uruvaiyar, Villianur Commune, Puducherry – 605 110',phone:'+91 88705 01234',email:'customercare@natuura.in'};
 const PAGE=location.pathname.includes('products')?'products':location.pathname.includes('recipes')?'recipes':'home';
 
@@ -27,6 +29,13 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 <symbol id="i-rice" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h26c0 6.5-5.8 11-13 11S3 22.5 3 16z"/><path d="M6 16c0-5 4.5-8 10-8s10 3 10 8"/><path d="M11 12.5l1 .5M15 11l1 .6M19.5 12l.9.6M13 14.5l.9.4M18 14.5l.8.5"/></g></symbol>
 <symbol id="i-gravy" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h22c0 6-4.9 10.5-11 10.5S3 20 3 14z"/><path d="M25 16h2.5a2 2 0 0 0 0-4H25"/><path d="M8 10c-1.2-1.4 1.2-2.4 0-4M14 10c-1.2-1.4 1.2-2.4 0-4M20 10c-1.2-1.4 1.2-2.4 0-4"/></g></symbol>
 <symbol id="i-leg" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4c5 0 9 4 9 9 0 6-6 9-10 7l-5 5"/><path d="M19 4c-5 0-8 4-7 9l-1 1"/><path d="M11 14l-4 4a2.6 2.6 0 1 0 2.5 4.3 2.6 2.6 0 1 0 4.3 2.4L18 20"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15L16 5l12 10"/><path d="M8 13v13h6v-7h4v7h6V13"/></g></symbol>
+<symbol id="i-phone" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M9 4h4l2 6-3 2c1.5 3.5 4.5 6.5 8 8l2-3 6 2v4c0 1.7-1.3 3-3 3C15 30 2 17 6 7c0-1.7 1.3-3 3-3z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h20l-1.5 17h-17z"/><path d="M11 13V9a5 5 0 0 1 10 0v4"/></g></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M16 29s9-8.5 9-16a9 9 0 0 0-18 0c0 7.5 9 16 9 16z"/><circle cx="16" cy="13" r="3.4"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M5 9l11 8 11-8"/></g></symbol>
 <symbol id="i-check" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>`);
 
@@ -48,8 +57,15 @@ document.getElementById('site-nav').outerHTML=`
   </nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>`;
+/* PHONE TAB BAR: app-style bottom navigation, shown on small screens only */
+document.body.insertAdjacentHTML('beforeend',`<nav class="tabbar" aria-label="Quick links">
+  <a href="index.html#top" data-n="home"><svg><use href="#i-home"/></svg>Home</a>
+  <a href="products.html" data-n="products"><svg><use href="#i-bag"/></svg>Products</a>
+  <a href="recipes.html" data-n="recipes"><svg><use href="#i-chef"/></svg>Recipes</a>
+  <a href="index.html#contact" data-n="contact"><svg><use href="#i-phone"/></svg>Contact</a>
+</nav>`);
 const nav=document.getElementById('nav');
-function setActive(k){document.querySelectorAll('#menu [data-n]').forEach(a=>a.classList.toggle('active',a.dataset.n===k))}
+function setActive(k){document.querySelectorAll('#menu [data-n],.tabbar [data-n]').forEach(a=>a.classList.toggle('active',a.dataset.n===(a.closest('.tabbar')&&k==='story'?'home':k)))}
 setActive(PAGE);
 document.getElementById('burger').onclick=function(){const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)};
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
@@ -70,11 +86,18 @@ const ft=document.getElementById('site-footer');
 if(ft)ft.outerHTML=`
 <footer class="foot">
   <div class="foot-grid">
-    <div><img src="assets/logo-white.png" alt="Natuura" class="foot-logo"><p>Wholesome South Indian favourites, crafted with care for everyday tables.</p>
-      <div class="social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="WhatsApp">WA</a></div></div>
-    <div><h4>Explore</h4><a href="index.html">Home</a><a href="index.html#products">Our Products</a><a href="index.html#natuura-story">Our Story</a><a href="recipes.html">Recipes</a><a href="index.html#contact">Contact Us</a></div>
-    <div><h4>Products</h4><a href="products.html?id=idiyappam-white">Instant Idiyappam</a><a href="products.html?id=flour-white">Idiyappa Flour</a><a href="products.html?id=vathal-onion">Vathal</a></div>
-    <div><h4>Contact</h4><span>${NATUURA.address}</span><a href="tel:${NATUURA.phone.replace(/\s/g,'')}">${NATUURA.phone}</a><a href="mailto:${NATUURA.email}">${NATUURA.email}</a></div>
+    <div class="foot-brand"><img src="assets/logo-white.png" alt="Natuura" class="foot-logo"><p>Wholesome South Indian favourites, crafted with care for everyday tables.</p>
+      <small class="foot-follow">Follow us</small>
+      <div class="social">
+        <a href="${SOCIAL.facebook}" target="_blank" rel="noopener" aria-label="Natuura on Facebook"><svg><use href="#i-fb"/></svg>Facebook</a>
+        <a href="${SOCIAL.instagram}" target="_blank" rel="noopener" aria-label="Natuura on Instagram"><svg><use href="#i-ig"/></svg>Instagram</a>
+      </div></div>
+    <div class="foot-links"><h4>Explore</h4><a href="index.html">Home</a><a href="products.html">Our Products</a><a href="index.html#natuura-story">Our Story</a><a href="recipes.html">Recipes</a><a href="index.html#contact">Contact Us</a></div>
+    <div class="foot-links"><h4>Products</h4><a href="products.html?id=idiyappam-white">Instant Idiyappam</a><a href="products.html?id=flour-white">Idiyappa Flour</a><a href="products.html?id=vathal-onion">Vathal</a></div>
+    <div class="foot-contact"><h4>Contact</h4>
+      <span class="fc"><svg><use href="#i-pin"/></svg><span>${NATUURA.address}</span></span>
+      <a class="fc" href="tel:${NATUURA.phone.replace(/\s/g,'')}"><svg><use href="#i-phone"/></svg><span>${NATUURA.phone}</span></a>
+      <a class="fc" href="mailto:${NATUURA.email}"><svg><use href="#i-mail"/></svg><span>${NATUURA.email}</span></a></div>
   </div>
   <div class="foot-bar"><span>&copy; 2026 Natuura. All rights reserved.</span><span>FSSAI Lic. No. 23522002000467 &middot; www.natuura.in</span><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Back to top &uarr;</a></div>
 </footer>`;
@@ -83,15 +106,14 @@ document.querySelectorAll('[data-c]').forEach(e=>{const k=e.dataset.c,v=NATUURA[
 /* PRODUCT POSTER – Full-screen 4K showcase banner on home + range podiums on product pages. */
 /* Temporary static showcase config – designed to be replaced dynamically via the admin panel backend later. */
 const SHOWCASE_MEDIA={
-  src:'assets/showcase-1920.webp',
-  srcset:'assets/showcase-1280.webp 1280w, assets/showcase-1920.webp 1920w, assets/showcase-3840.webp 3840w',
+  src:'assets/showcase8-1920.webp',
+  srcset:'assets/showcase8-1280.webp 1280w, assets/showcase8-1920.webp 1920w, assets/showcase8-3840.webp 3840w',
   sizes:'100vw',
-  alt:'Natuura Idiyappam assortment – Vathal, Sprouted Ragi and Red Rice Instant Idiyappam, and Idiyappam & Puttu flours'
+  alt:'Natuura Idiyappam assortment – White Rice, Sprouted Ragi and Red Rice Instant Idiyappam, Vathal, and Idiyappam & Puttu flours'
 };
-/* pack photo for every product (assets/packs). White-rice Instant Idiyappam has no pack of its own yet,
-   so it shows the white idiyappam & puttu flour pouch. */
+/* pack photo for every product (assets/packs) */
 const PACK={
-  'idiyappam-white':'assets/packs/flour-white.webp','idiyappam-red':'assets/packs/idiyappam-red.webp','idiyappam-ragi':'assets/packs/idiyappam-ragi.webp',
+  'idiyappam-white':'assets/packs/idiyappam-white.webp','idiyappam-red':'assets/packs/idiyappam-red.webp','idiyappam-ragi':'assets/packs/idiyappam-ragi.webp',
   'flour-white':'assets/packs/flour-white.webp','flour-red':'assets/packs/flour-red.webp','flour-ragi':'assets/packs/flour-ragi.webp',
   'vathal-onion':'assets/packs/vathal.webp','vathal-pirandai':'assets/packs/vathal.webp'
 };
@@ -131,9 +153,10 @@ function posterHTML(o={}){
 /* Assortment showcase: the whole image, each pack a link that lifts and glows on hover/touch.
    Pack positions are % of the image; tapping anywhere else opens the products page. */
 const SHOWCASE_PACKS=[
-  ['vathal-onion','Vathal',22.6,5,17.2,39],
-  ['idiyappam-ragi','Sprouted Ragi Instant Idiyappam',40.6,5,17.4,39],
-  ['idiyappam-red','Red Rice Instant Idiyappam',59.6,5,17.4,39],
+  ['idiyappam-white','White Rice Instant Idiyappam',18.2,8.9,15.1,35.2],
+  ['idiyappam-ragi','Sprouted Ragi Instant Idiyappam',34.2,8.9,15.9,35.2],
+  ['idiyappam-red','Red Rice Instant Idiyappam',51.1,8.9,15.3,35.2],
+  ['vathal-onion','Vathal',67.3,8.9,14.5,35.2],
   ['flour-ragi','Sprouted Ragi Idiyappam & Puttu Flour',19.2,46,19.6,43],
   ['flour-red','Red Rice Idiyappam & Puttu Flour',39.6,46,20.2,43],
   ['flour-white','Idiyappam & Puttu Flour',61,46,19.4,43]
@@ -142,7 +165,7 @@ function showcaseHTML(o={}){
   return `<section class="poster poster-showcase" id="${o.id||'products'}" data-spy="products" data-admin-slot="purebynature-showcase">
   <div class="sc-wrap" role="link" tabindex="0" aria-label="See all Natuura products" onclick="if(!event.target.closest('a'))location.href='products.html'" onkeydown="if(event.key==='Enter')location.href='products.html'">
     <img id="purebynature-showcase-img" class="po-full" src="${SHOWCASE_MEDIA.src}" srcset="${SHOWCASE_MEDIA.srcset}" sizes="${SHOWCASE_MEDIA.sizes}" alt="${SHOWCASE_MEDIA.alt}" loading="lazy" decoding="async">
-    ${SHOWCASE_PACKS.map(([id,l,x,y,w,h])=>`<a class="sc-hot" href="products.html?id=${id}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--sc-img:url(assets/showcase-1280.webp);--bs:${(1e4/w).toFixed(2)}% ${(1e4/h).toFixed(2)}%;--bp:${(x/(100-w)*100).toFixed(2)}% ${(y/(100-h)*100).toFixed(2)}%" aria-label="${l}"><span>${l} <b>&rarr;</b></span></a>`).join('')}
+    ${SHOWCASE_PACKS.map(([id,l,x,y,w,h])=>`<a class="sc-hot" href="products.html?id=${id}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--sc-img:url(assets/showcase8-1280.webp);--bs:${(1e4/w).toFixed(2)}% ${(1e4/h).toFixed(2)}%;--bp:${(x/(100-w)*100).toFixed(2)}% ${(y/(100-h)*100).toFixed(2)}%" aria-label="${l}"><span>${l} <b>&rarr;</b></span></a>`).join('')}
     <span class="sc-cta">Explore all products <b>&rarr;</b></span>
   </div>
 </section>`;

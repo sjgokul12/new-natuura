@@ -47,6 +47,11 @@ const TIPS={
   gravy:['Keep the gravy a little thinner than usual &ndash; idiyappam soaks it up.','Serve the idiyappam fresh and warm for the softest strands.','The gravy tastes even better the next day, so make a little extra.'],
   special:['Cool the prepared idiyappam before tossing so the strands stay separate.','Toss gently with a fork rather than a spoon.','Serve straight away while it is warm and fluffy.']
 };
+/* Method: plain steps, or titled step groups {t, s:[...], note} */
+function methodHTML(steps){
+  if(!steps.some(x=>typeof x==='object'))return `<ol class="rd2-steps">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  return `<ol class="rd2-groups">${steps.map((g,i)=>typeof g==='string'?`<li><p>${g}</p></li>`:`<li><h3><span>Step ${i+1}</span>${g.t}</h3><ul>${g.s.map(x=>`<li>${x}</li>`).join('')}</ul>${g.note?`<p class="rd2-imp"><b>Important:</b> ${g.note}</p>`:''}</li>`).join('')}</ol>`;
+}
 function one(r){
   document.body.classList.add('rpage','rdpage');
   document.title=`${r.title} – Natuura Recipes`;
@@ -66,7 +71,7 @@ function one(r){
       <h1>${words.join(' ')} <em>${last}<svg viewBox="0 0 200 16" aria-hidden="true"><path d="M3 11C60 3 140 3 197 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
       <p class="rd2-intro">${r.intro}</p>
       <ul class="rd2-meta"><li>${ic('clock')}<span><small>Time</small>${r.time}</span></li><li>${ic('users')}<span><small>Serves</small>${r.serves}</span></li><li>${ic('star')}<span><small>Level</small>${r.level}</span></li></ul>
-      <a class="rd2-made" href="products.html?id=idiyappam-white"><img src="assets/packs/flour-white-sm.webp" alt=""><span><small>Made with</small>Natuura Instant Idiyappam</span><b>&rarr;</b></a>
+      <a class="rd2-made" href="products.html?id=idiyappam-white"><img src="assets/packs/idiyappam-white-sm.webp" alt=""><span><small>Made with</small>Natuura Instant Idiyappam</span><b>&rarr;</b></a>
     </div>
   </section>
   <section class="rd2-panel">
@@ -74,8 +79,10 @@ function one(r){
       <div class="rd2-tabs" role="tablist"><button class="on">${ic('bowl')}Ingredients</button><button>${ic('chef')}Preparation</button><button>${ic('steps')}Method</button><button>${ic('bulbidea')}Tips</button></div>
       <div class="rd2-pane on"><h2>Ingredients</h2><div class="rd2-cols">${col(r.ing.slice(0,half))}${col(r.ing.slice(half))}</div></div>
       <div class="rd2-pane"><h2>Preparation</h2><ol class="rd2-steps">${prep.map(x=>`<li>${x}</li>`).join('')}</ol></div>
-      <div class="rd2-pane"><h2>Method</h2><ol class="rd2-steps">${r.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
-      <div class="rd2-pane"><h2>Tips</h2><ul class="rd2-tips">${TIPS[r.group].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="rd2-pane"><h2>Method</h2>${methodHTML(r.steps)}</div>
+      <div class="rd2-pane"><h2>Tips</h2><ul class="rd2-tips">${(r.tips||TIPS[r.group]).map(x=>`<li>${x}</li>`).join('')}</ul>
+        ${r.sides?`<h3 class="rd2-sub">Best side dishes</h3><ul class="rd2-sides">${r.sides.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+        ${r.note?`<p class="rd2-note"><b>Special tip:</b> ${r.note}</p>`:''}</div>
     </div>
     <div class="rd2-side"><img src="${RECIPE_IMG}${side.img}" alt="" loading="lazy"><span class="rd2-badge">${side.badge}</span></div>
   </section>
