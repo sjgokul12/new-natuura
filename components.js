@@ -47,28 +47,27 @@ document.getElementById('site-nav').outerHTML=`
     <a href="index.html#top" data-n="home">Home</a>
     <div class="has-sub"><a href="index.html#products" data-n="products">Our Products <i>+</i></a>
       <ul class="sub">
-        <li><a href="products.html?id=idiyappam-white">Instant Idiyappam</a></li>
-        <li><a href="products.html?id=flour-white">Idiyappa Flour</a></li>
-        <li><a href="products.html?id=vathal-onion">Vathal</a></li>
+        <li><a href="products.html?id=idiyappam-white"><img src="assets/packs/idiyappam-white-sm.webp" alt="" loading="lazy">Instant Idiyappam</a></li>
+        <li><a href="products.html?id=flour-white"><img src="assets/packs/flour-white-sm.webp" alt="" loading="lazy">Idiyappa Flour</a></li>
+        <li><a href="products.html?id=vathal-onion"><img src="assets/packs/vathal-sm.webp" alt="" loading="lazy">Vathal</a></li>
       </ul></div>
     <a href="index.html#natuura-story" data-n="story">Our Story</a>
     <a href="recipes.html" data-n="recipes">Recipes</a>
     <a href="index.html#contact" data-n="contact">Contact Us</a>
+    <div class="dr-foot">
+      <small>Talk to us</small>
+      <div class="dr-btns"><a class="dr-call" href="tel:${NATUURA.phone.replace(/\s/g,'')}"><svg><use href="#i-phone"/></svg>Call us</a><a class="dr-mail" href="mailto:${NATUURA.email}"><svg><use href="#i-mail"/></svg>Email</a></div>
+      <div class="dr-social"><a href="${SOCIAL.facebook}" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="${SOCIAL.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></div>
+    </div>
   </nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>`;
-/* PHONE TAB BAR: app-style bottom navigation, shown on small screens only */
-document.body.insertAdjacentHTML('beforeend',`<nav class="tabbar" aria-label="Quick links">
-  <a href="index.html#top" data-n="home"><svg><use href="#i-home"/></svg>Home</a>
-  <a href="products.html" data-n="products"><svg><use href="#i-bag"/></svg>Products</a>
-  <a href="recipes.html" data-n="recipes"><svg><use href="#i-chef"/></svg>Recipes</a>
-  <a href="index.html#contact" data-n="contact"><svg><use href="#i-phone"/></svg>Contact</a>
-</nav>`);
 const nav=document.getElementById('nav');
-function setActive(k){document.querySelectorAll('#menu [data-n],.tabbar [data-n]').forEach(a=>a.classList.toggle('active',a.dataset.n===(a.closest('.tabbar')&&k==='story'?'home':k)))}
+function setActive(k){document.querySelectorAll('#menu [data-n]').forEach(a=>a.classList.toggle('active',a.dataset.n===k))}
 setActive(PAGE);
 document.getElementById('burger').onclick=function(){const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)};
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('#menu,#burger')){document.body.classList.remove('menu-open');document.getElementById('burger').setAttribute('aria-expanded',false)}});
 /* slightly slimmer bar once the page scrolls */
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
 /* scroll-spy: highlight the nav item for the section in view */

@@ -1110,49 +1110,16 @@ body.pd-page::before,body.rpage::before{will-change:transform;transform:translat
 /* ===== Contact: "Contact Us" opens a full contact screen, not the footer ===== */
 .contact{min-height:calc(100svh - var(--navh));align-content:center}
 
-/* ===== Phone-only blocks (hidden on larger screens) ===== */
-.tabbar,.quick,.m-rail{display:none}
-
-/* ===== MOBILE: app-style layout, like modern food sites ===== */
+/* ===== MOBILE ===== */
 @media (max-width:960px){
-  :root{--tabh:64px}
-  body{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
-
-  /* bottom tab bar */
-  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:55;left:0;right:0;bottom:0;height:calc(var(--tabh) + env(safe-area-inset-bottom));padding:6px 6px env(safe-area-inset-bottom);background:rgba(255,253,248,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(11,46,28,.08);box-shadow:0 -10px 30px -18px rgba(11,46,28,.45)}
-  .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#6f7a70;-webkit-tap-highlight-color:transparent}
-  .tabbar svg{width:24px;height:24px;padding:3px;border-radius:12px;transition:background .25s,color .25s,transform .25s}
-  .tabbar a.active{color:var(--green)}
-  .tabbar a.active svg{width:44px;background:linear-gradient(135deg,var(--sun),var(--sun-l));color:#fff;transform:translateY(-1px)}
-  .tabbar a:active svg{transform:scale(.9)}
-  body.menu-open .tabbar{display:none}
-  /* product page: the enquire pill sits above the tab bar */
-  .stick{bottom:calc(var(--tabh) + 10px + env(safe-area-inset-bottom))}
-  body:has(.stick) .foot{padding-bottom:90px}
-
-  /* section heading row used by the phone blocks */
+  /* section heading row (products grid) */
   .m-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 5vw;margin-bottom:16px}
   .m-head h2{font-size:clamp(24px,6.6vw,30px);font-weight:500;line-height:1.1}
   .m-head h2 em{color:var(--green)}
   .m-head a{flex:none;font-size:13px;font-weight:600;color:var(--sun)}
-
-  /* quick product tiles */
-  .quick{display:block;padding:22px 0 26px}
-  .quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 4vw}
-  .quick-row a{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12px;font-weight:600;line-height:1.25;color:var(--ink)}
-  .qi{display:grid;place-items:center;width:100%;aspect-ratio:1;max-width:84px;border-radius:24px;overflow:hidden;box-shadow:0 12px 22px -14px rgba(11,46,28,.6);transition:transform .2s}
-  .quick-row a:active .qi{transform:scale(.94)}
-  .qi img{width:78%;height:88%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
-  .q-a{background:linear-gradient(160deg,#fbe1d9,#f3b3a3)}
-  .q-b{background:linear-gradient(160deg,#f3e6d8,#d9b593)}
-  .q-c{background:linear-gradient(160deg,#e5f1d9,#a9d08a)}
-  .q-d{background:#e9dcc6}.q-d img{width:100%;height:100%;object-fit:cover;filter:none}
-
-  /* swipe rails: recipe cards scroll sideways with a peek of the next card */
-  .m-rail{display:block;padding:34px 0 30px}
-  .rgrid.rail,.rec-more .rgrid{display:flex;gap:14px;max-width:none;margin:0;padding:6px 5vw 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 5vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .rgrid.rail::-webkit-scrollbar,.rec-more .rgrid::-webkit-scrollbar{display:none}
-  .rgrid.rail .rcard,.rec-more .rgrid .rcard{flex:0 0 min(62vw,260px);scroll-snap-align:start}
+  .rec-more .rgrid{display:flex;gap:14px;max-width:none;margin:0;padding:6px 5vw 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 5vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rec-more .rgrid::-webkit-scrollbar{display:none}
+  .rec-more .rgrid .rcard{flex:0 0 min(62vw,260px);scroll-snap-align:start}
   .rec-more{padding:7vh 0 8vh}
   .rec-more h2{padding:0 5vw;margin-bottom:18px;font-size:clamp(28px,7.6vw,38px)}
 
@@ -1188,7 +1155,6 @@ body.pd-page::before,body.rpage::before{will-change:transform;transform:translat
   .pl-page .page-h h1{font-size:clamp(40px,11vw,56px)}
   .pl-page .page-h p:last-child{font-size:15px;margin-top:10px}
   /* the swipe "range" poster repeats the grid on this page, so phones get just the grid */
-  .pl-page #range,.pl-page #range+.po-dots{display:none}
 
   .pgrid{display:block;padding:30px 0 34px;background:linear-gradient(180deg,#f7f1e6,var(--paper))}
   .pgrid .m-head span{font-size:13px;font-weight:600;color:var(--muted)}
@@ -1246,4 +1212,62 @@ body.pd-page::before,body.rpage::before{will-change:transform;transform:translat
   .foot-contact .fc:last-child{border-bottom:0}
   .foot-contact .fc span{font-size:14px}
   .foot-bar{padding-top:20px}
+}
+
+/* ===== Phones: story images in the same layout as the laptop ===== */
+@media (max-width:960px){
+  .st1 .st-art{width:min(100%,380px);height:auto;aspect-ratio:1/1;margin:8px auto 0}
+  .st1 .p1{width:74%;right:0;top:0;border-width:5px}
+  .st1 .p2{width:44%;left:2%;bottom:4%;border-width:5px}
+  .st1 .stk{padding:8px 15px;font-size:13.5px}
+  .st1 .s1{top:3%;left:0}
+  .st1 .s2{bottom:6%;right:0}
+
+  /* "Made for your life": both photos fully on screen */
+  .st3{padding:132px 5vw 150px}
+  .st3 .life-plate{width:100px;border-width:5px;opacity:1}
+  .st3 .lp1{left:6vw;top:22px;right:auto;bottom:auto}
+  .st3 .lp2{right:6vw;bottom:26px;left:auto;top:auto}
+}
+
+/* ===== Phones: side drawer menu ===== */
+.dr-foot,.sub img{display:none}
+@media (max-width:960px){
+  .menu-open .nav{background:linear-gradient(90deg,#e2691a,#f08a24)}
+  body.menu-open::after{content:"";position:fixed;inset:0;z-index:50;background:rgba(6,24,14,.55);backdrop-filter:blur(2px)}
+  #menu{position:fixed;top:var(--navh);right:0;left:auto;bottom:0;inset:var(--navh) 0 0 auto;width:min(86vw,380px);height:auto;z-index:-1;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;margin:0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));
+    overflow-y:auto;background:#fffaf2;border-radius:24px 0 0 0;box-shadow:-20px 0 50px -20px rgba(0,0,0,.45);
+    opacity:1;pointer-events:none;transform:translateX(104%);transition:transform .38s var(--ease)}
+  .menu-open #menu{transform:none;pointer-events:auto}
+  #menu>*{opacity:1!important;transform:none!important}
+  /* main links: left-aligned rows with a chevron */
+  #menu>a,#menu .has-sub>a{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 6px;border:0;border-bottom:1px solid #efe5d3;border-radius:0;
+    font:600 17px var(--sans);letter-spacing:.01em;text-transform:none;color:#163b26;text-shadow:none;background:none;box-shadow:none}
+  #menu>a::after,#menu .has-sub>a::after{content:"\203A";display:block;position:static;width:auto;height:auto;background:none;font-size:22px;line-height:1;color:#c9a24a;transform:none}
+  #menu a.active,#menu>a.active:hover,#menu .has-sub>a.active{color:var(--sun);background:none;box-shadow:none}
+  #menu a.active::after{color:var(--sun)}
+  #menu>a:hover,#menu .has-sub:hover>a{color:var(--sun)}
+  /* products: three pack cards under the heading */
+  #menu .has-sub{display:block;width:100%}
+  #menu .has-sub>a{border-bottom:0}
+  #menu .has-sub>a::after{content:"";display:none}
+  #menu .sub{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0;margin:0 0 6px;padding:2px 0 16px;border:0;border-bottom:1px solid #efe5d3;border-radius:0;background:none;box-shadow:none;opacity:1;visibility:visible;transform:none}
+  #menu .sub li{list-style:none}
+  #menu .sub a{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:10px 4px 9px;border:1px solid #efe2c9;border-radius:16px;background:#fff;
+    font:600 11.5px/1.25 var(--sans);letter-spacing:0;text-align:center;color:#163b26;text-shadow:none;box-shadow:0 8px 16px -14px rgba(11,46,28,.6)}
+  #menu .sub a:hover{background:#fff6ea;color:var(--sun)}
+  #menu .sub img{display:block;width:44px;height:56px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.2))}
+  /* contact + social at the bottom */
+  .dr-foot{display:block;margin-top:auto;padding:20px 16px 16px;border-radius:20px;background:linear-gradient(160deg,#0f4a2b,#0b2e1c);color:#fff}
+  .dr-foot small{display:block;margin-bottom:12px;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+  .dr-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dr-btns a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:99px;font:600 14px var(--sans);color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .dr-btns .dr-call{background:linear-gradient(135deg,var(--sun),var(--sun-l));border:0;color:#2a1405}
+  .dr-btns svg{width:18px;height:18px}
+  .dr-social{display:flex;justify-content:center;gap:12px;margin-top:14px}
+  .dr-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff}
+  .dr-social a:first-child{background:#1877f2}
+  .dr-social a:last-child{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+  .dr-social svg{width:20px;height:20px}
 }

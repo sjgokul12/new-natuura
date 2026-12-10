@@ -25,14 +25,6 @@
   /* highlight the nav item for the section on screen */
   spy();
 
-  /* phones: popular recipes rail */
-  const rail = document.getElementById('home-rail');
-  if (rail && typeof RECIPES !== 'undefined') {
-    RECIPE_EAGER = 0;
-    const pick = ['idiyappam-biryani', 'lemon-idiyappam', 'chicken-gravy-idiyappam', 'tomato-idiyappam', 'coconut-milk-idiyappam', 'idiyappam-pulao'];
-    rail.innerHTML = pick.map(id => RECIPES.find(r => r.id === id)).filter(Boolean).map(recipeCard).join('');
-  }
-
   /* contact form */
   const f = document.getElementById('cform');
   if (f) f.addEventListener('submit', e => { e.preventDefault(); document.getElementById('sent').hidden = false; f.reset(); });
